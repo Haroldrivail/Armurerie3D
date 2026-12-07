@@ -1,0 +1,38 @@
+import 'Armurerie.ecore'
+
+package armurerie
+
+context Catalogue
+  inv nomCatalogueNonVide:
+    self.nom <> null and self.nom.size() > 0
+
+context Categorie
+  inv nomCategorieNonVide:
+    self.nom <> null and self.nom.size() > 0
+
+context Arme
+  inv nomEtCalibreNonVides:
+    self.nom <> null and self.nom.size() > 0 and
+    self.calibre <> null and self.calibre.size() > 0
+
+  inv categorieRenseignee:
+    self.categorie <> null
+
+  inv auMoinsDeuxComposants:
+    self.composants->size() >= 2
+
+context Composant
+  inv nomComposantNonVide:
+    self.nom <> null and self.nom.size() > 0
+
+  inv poidsPositifSiRenseigne:
+    self.poidsGrammes = null or self.poidsGrammes >= 0
+
+context Modele3D
+  inv cheminModeleNonVide:
+    self.cheminFichier <> null and self.cheminFichier.size() > 0
+
+  inv echellePositive:
+    self.echelle > 0.0
+
+endpackage

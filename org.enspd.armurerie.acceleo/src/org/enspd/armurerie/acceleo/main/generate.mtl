@@ -1,0 +1,530 @@
+[comment encoding = UTF-8 /]
+[module generate('http://fr.univ.armes3d/armurerieweb')/]
+
+[**
+ * Génère l'application web 3D complète (React / Vite / Three.js).
+ * @param site le modèle cible du site web armurerie
+ * @main
+ /]
+[template public generateElement(site : armurerieweb::SiteWebArmurerie)]
+  [site.generatePackageJson()/]
+  [site.generateViteConfig()/]
+  [site.generateIndexHtml()/]
+  [site.generateCatalogueData()/]
+  [site.generateViewer3D()/]
+  [site.generateApp()/]
+  [site.generateMain()/]
+  [site.generateCss()/]
+  [site.generateReadme()/]
+[/template]
+
+[query private safe(s : String) : String =
+  if (s = null) then '' else s.replaceAll('"', ' ') endif
+/]
+
+[template private generatePackageJson(site : armurerieweb::SiteWebArmurerie)]
+  [file ('package.json', overwrite, 'UTF-8')]
+    {
+      "name": "armurerie-web-3d",
+      "private": true,
+      "version": "1.0.0",
+      "type": "module",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "three": "^0.170.0"
+      },
+      "devDependencies": {
+        "@vitejs/plugin-react": "^4.3.0",
+        "vite": "^5.4.0"
+      }
+    }
+  [/file]
+[/template]
+
+[template private generateViteConfig(site : armurerieweb::SiteWebArmurerie)]
+  [file ('vite.config.js', overwrite, 'UTF-8')]
+    import { defineConfig } from 'vite';
+    import react from '@vitejs/plugin-react';
+
+    export default defineConfig({
+      plugins: ['['/]react()[']'/]
+    });
+  [/file]
+[/template]
+
+[template private generateIndexHtml(site : armurerieweb::SiteWebArmurerie)]
+  [file ('index.html', overwrite, 'UTF-8')]
+    <!doctype html>
+    <html lang="fr">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>[site.titreSite.safe()/]</title>
+      </head>
+      <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+      </body>
+    </html>
+  [/file]
+[/template]
+
+[template private generateCatalogueData(site : armurerieweb::SiteWebArmurerie)]
+  [file ('src/data/catalogue.js', overwrite, 'UTF-8')]
+    export const catalogueData = {
+      titreSite: "[site.titreSite.safe()/]",
+      nbTotalArmes: [site.nbTotalArmes/],
+      categories: ['['/]
+        [for (cat : armurerieweb::MenuItem | site.categoriesMenu) separator(',')]
+          {
+            libelle: "[cat.libelle.safe()/]",
+            slug: "[cat.slug.safe()/]",
+            nbArmes: [cat.nbArmes/],
+            description: "[cat.description.safe()/]"
+          }
+        [/for]
+      [']'/],
+      armes: ['['/]
+        [for (arme : armurerieweb::PageDetailArme | site.pagesArmes) separator(',')]
+          {
+            identifiant: "[arme.identifiant.safe()/]",
+            titre: "[arme.titre.safe()/]",
+            sousTitre: "[arme.sousTitre.safe()/]",
+            nomCategorie: "[arme.nomCategorie.safe()/]",
+            slugCategorie: "[arme.slugCategorie.safe()/]",
+            paysOrigine: "[if (arme.paysOrigine = null or arme.paysOrigine = '')]Non précisé[else][arme.paysOrigine.safe()/][/if]",
+            resume: "[arme.resume.safe()/]",
+            poidsTotalGrammes: [arme.poidsTotalGrammes/],
+            nbComposants: [arme.nbComposants/],
+            scene3D: {
+              urlModele: "[arme.scene3D.urlModele.safe()/]",
+              formatWeb: "[arme.scene3D.formatWeb.safe()/]",
+              echelle: [arme.scene3D.echelle/],
+              posX: [arme.scene3D.posX/],
+              posY: [arme.scene3D.posY/],
+              posZ: [arme.scene3D.posZ/]
+            },
+            fichesComposants: ['['/]
+              [for (comp : armurerieweb::ComposantVue | arme.fichesComposants) separator(',')]
+                [comp.composantToJs()/]
+              [/for]
+            [']'/]
+          }
+        [/for]
+      [']'/]
+    };
+  [/file]
+[/template]
+
+[template private composantToJs(c : armurerieweb::ComposantVue)]
+  {
+    nom: "[c.nom.safe()/]",
+    materiau: "[if (c.materiau = null or c.materiau = '')]Non spécifié[else][c.materiau.safe()/][/if]",
+    poidsGrammes: [c.poidsGrammes/],
+    description: "[c.description.safe()/]",
+    niveauProfondeur: [c.niveauProfondeur/],
+    aSousComposants: [c.aSousComposants/],
+    urlModeleSpecifique: "[c.urlModeleSpecifique.safe()/]",
+    sousPieces: ['['/]
+      [for (sc : armurerieweb::ComposantVue | c.sousPieces) separator(',')]
+        [sc.composantToJs()/]
+      [/for]
+    [']'/]
+  }
+[/template]
+
+[template private generateViewer3D(site : armurerieweb::SiteWebArmurerie)]
+  [file ('src/components/Viewer3D.jsx', overwrite, 'UTF-8')]
+    import { useEffect, useRef, useState } from 'react';
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+    import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+
+    function createFallbackMesh() {
+      const group = new THREE.Group();
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50, metalness: 0.75, roughness: 0.35 });
+      const polymerMat = new THREE.MeshStandardMaterial({ color: 0x1a1d24, metalness: 0.15, roughness: 0.75 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.6, roughness: 0.4 });
+
+      const slide = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.38, 0.34), metalMat);
+      slide.position.set(0, 0.45, 0);
+      group.add(slide);
+
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.35, 24), accentMat);
+      barrel.rotation.z = Math.PI / 2;
+      barrel.position.set(0.08, 0.42, 0);
+      group.add(barrel);
+
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.22, 0.32), polymerMat);
+      frame.position.set(-0.05, 0.18, 0);
+      group.add(frame);
+
+      const grip = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.3), polymerMat);
+      grip.position.set(-0.7, -0.35, 0);
+      grip.rotation.z = 0.22;
+      group.add(grip);
+
+      return group;
+    }
+
+    export default function Viewer3D({ scene3D, titre }) {
+      const mountRef = useRef(null);
+      const ['['/]status, setStatus[']'/] = useState('loading');
+      const ['['/]wireframe, setWireframe[']'/] = useState(false);
+      const ['['/]autoRotate, setAutoRotate[']'/] = useState(true);
+
+      useEffect(() => {
+        const container = mountRef.current;
+        if (!container || !scene3D) return;
+
+        setStatus('loading');
+        const width = container.clientWidth || 640;
+        const height = container.clientHeight || 420;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b0f19);
+
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camera.position.set(2.8, 1.4, 3.4);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = autoRotate;
+        controls.autoRotateSpeed = 1.6;
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambient);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+        keyLight.position.set(5, 8, 5);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+        rimLight.position.set(-5, 3, -4);
+        scene.add(rimLight);
+
+        const grid = new THREE.GridHelper(8, 16, 0x334155, 0x1e293b);
+        grid.position.y = -1.0;
+        scene.add(grid);
+
+        const applyTransformAndWireframe = (obj) => {
+          const s = scene3D.echelle > 0 ? scene3D.echelle : 1.0;
+          obj.scale.set(s, s, s);
+          obj.position.set(scene3D.posX || 0, scene3D.posY || 0, scene3D.posZ || 0);
+          obj.traverse((child) => {
+            if (child.isMesh && child.material) {
+              child.material.wireframe = wireframe;
+            }
+          });
+          scene.add(obj);
+        };
+
+        const modelPath = scene3D.urlModele.startsWith('/') ? scene3D.urlModele : '/' + scene3D.urlModele;
+
+        if (scene3D.formatWeb === 'OBJ') {
+          const loader = new OBJLoader();
+          loader.load(
+            modelPath,
+            (obj) => { applyTransformAndWireframe(obj); setStatus('loaded'); },
+            undefined,
+            () => { applyTransformAndWireframe(createFallbackMesh()); setStatus('fallback'); }
+          );
+        } else {
+          const loader = new GLTFLoader();
+          loader.load(
+            modelPath,
+            (gltf) => { applyTransformAndWireframe(gltf.scene); setStatus('loaded'); },
+            undefined,
+            () => { applyTransformAndWireframe(createFallbackMesh()); setStatus('fallback'); }
+          );
+        }
+
+        let frameId;
+        const animate = () => {
+          frameId = requestAnimationFrame(animate);
+          controls.update();
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        const handleResize = () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        };
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+          cancelAnimationFrame(frameId);
+          window.removeEventListener('resize', handleResize);
+          controls.dispose();
+          renderer.dispose();
+        };
+      }, ['['/]scene3D, wireframe, autoRotate[']'/]);
+
+      return (
+        <div className="viewer-wrapper">
+          <div className="viewer-toolbar">
+            <span className="viewer-badge">
+              {scene3D.formatWeb} • {scene3D.urlModele} (échelle {scene3D.echelle})
+            </span>
+            <div className="viewer-actions">
+              <button onClick={() => setAutoRotate((v) => !v)}>
+                {autoRotate ? 'Pause rotation' : 'Rotation auto'}
+              </button>
+              <button onClick={() => setWireframe((v) => !v)}>
+                {wireframe ? 'Rendu plein' : 'Filaire'}
+              </button>
+            </div>
+          </div>
+
+          <div ref={mountRef} className="viewer-canvas" aria-label={titre} />
+
+          {status === 'fallback' && (
+            <div className="viewer-info">
+              Gabarit 3D de démonstration affiché : placez votre fichier réel dans{' '}
+              <code>public/{scene3D.urlModele}</code> pour charger le modèle complet.
+            </div>
+          )}
+        </div>
+      );
+    }
+  [/file]
+[/template]
+
+[template private generateApp(site : armurerieweb::SiteWebArmurerie)]
+  [file ('src/App.jsx', overwrite, 'UTF-8')]
+    import { useState } from 'react';
+    import { catalogueData } from './data/catalogue';
+    import Viewer3D from './components/Viewer3D';
+
+    function ComposantNode({ comp }) {
+      return (
+        <li className="comp-item" style={{ marginLeft: `${(comp.niveauProfondeur - 1) * 14}px` }}>
+          <div className="comp-header">
+            <strong>{comp.nom}</strong>
+            <span className="comp-meta">
+              {comp.materiau} • {comp.poidsGrammes > 0 ? `${comp.poidsGrammes} g` : 'Poids N/C'}
+            </span>
+          </div>
+          {comp.description && <p className="comp-desc">{comp.description}</p>}
+          {comp.urlModeleSpecifique && (
+            <span className="comp-model">Modèle dédié : {comp.urlModeleSpecifique}</span>
+          )}
+          {comp.aSousComposants && comp.sousPieces.length > 0 && (
+            <ul className="comp-sublist">
+              {comp.sousPieces.map((sc, idx) => (
+                <ComposantNode key={idx} comp={sc} />
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    }
+
+    export default function App() {
+      const ['['/]selectedCat, setSelectedCat[']'/] = useState('all');
+      const ['['/]search, setSearch[']'/] = useState('');
+      const ['['/]selectedId, setSelectedId[']'/] = useState(
+        catalogueData.armes.length > 0 ? catalogueData.armes.at(0).identifiant : null
+      );
+
+      const filteredArmes = catalogueData.armes.filter((arme) => {
+        const matchCat = selectedCat === 'all' || arme.slugCategorie === selectedCat;
+        const q = search.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          arme.titre.toLowerCase().includes(q) ||
+          arme.sousTitre.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const activeArme =
+        filteredArmes.find((a) => a.identifiant === selectedId) || filteredArmes.at(0) || null;
+
+      return (
+        <div className="app-shell">
+          <header className="topbar">
+            <div>
+              <h1>{catalogueData.titreSite}</h1>
+              <p>{catalogueData.nbTotalArmes} référence(s) générée(s) via chaîne MDE (EMF / ATL / Acceleo)</p>
+            </div>
+            <input
+              type="search"
+              placeholder="Rechercher une arme ou un calibre..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </header>
+
+          <nav className="cat-bar">
+            <button
+              className={selectedCat === 'all' ? 'active' : ''}
+              onClick={() => setSelectedCat('all')}
+            >
+              Toutes ({catalogueData.nbTotalArmes})
+            </button>
+            {catalogueData.categories.map((cat) => (
+              <button
+                key={cat.slug}
+                className={selectedCat === cat.slug ? 'active' : ''}
+                onClick={() => setSelectedCat(cat.slug)}
+                title={cat.description}
+              >
+                {cat.libelle} ({cat.nbArmes})
+              </button>
+            ))}
+          </nav>
+
+          <main className="workspace">
+            <aside className="sidebar">
+              {filteredArmes.map((arme) => (
+                <button
+                  key={arme.identifiant}
+                  className={`arme-card ${activeArme && activeArme.identifiant === arme.identifiant ? 'selected' : ''}`}
+                  onClick={() => setSelectedId(arme.identifiant)}
+                >
+                  <span className="arme-cat">{arme.nomCategorie}</span>
+                  <strong>{arme.titre}</strong>
+                  <small>{arme.sousTitre}</small>
+                </button>
+              ))}
+              {filteredArmes.length === 0 && <p className="empty">Aucune arme trouvée.</p>}
+            </aside>
+
+            {activeArme && (
+              <section className="detail-panel">
+                <div className="detail-header">
+                  <div>
+                    <span className="pill">{activeArme.nomCategorie}</span>
+                    <h2>{activeArme.titre}</h2>
+                    <p className="subtitle">{activeArme.sousTitre} • Origine : {activeArme.paysOrigine}</p>
+                  </div>
+                  <div className="kpis">
+                    <div><span>Poids total</span><strong>{activeArme.poidsTotalGrammes} g</strong></div>
+                    <div><span>Composants</span><strong>{activeArme.nbComposants}</strong></div>
+                  </div>
+                </div>
+
+                {activeArme.resume && <p className="resume">{activeArme.resume}</p>}
+
+                <Viewer3D scene3D={activeArme.scene3D} titre={activeArme.titre} />
+
+                <h3>Architecture des composants</h3>
+                <ul className="comp-list">
+                  {activeArme.fichesComposants.map((comp, idx) => (
+                    <ComposantNode key={idx} comp={comp} />
+                  ))}
+                </ul>
+              </section>
+            )}
+          </main>
+        </div>
+      );
+    }
+  [/file]
+[/template]
+
+[template private generateMain(site : armurerieweb::SiteWebArmurerie)]
+  [file ('src/main.jsx', overwrite, 'UTF-8')]
+    import React from 'react';
+    import ReactDOM from 'react-dom/client';
+    import App from './App.jsx';
+    import './index.css';
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    );
+  [/file]
+[/template]
+
+[template private generateCss(site : armurerieweb::SiteWebArmurerie)]
+  [file ('src/index.css', overwrite, 'UTF-8')]
+    :root {
+      font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+      color: #e2e8f0;
+      background-color: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1rem 1.5rem; background: #1e293b; border-bottom: 1px solid #334155;
+    }
+    .topbar h1 { margin: 0; font-size: 1.35rem; }
+    .topbar p { margin: 0.2rem 0 0; color: #94a3b8; font-size: 0.85rem; }
+    .topbar input {
+      padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #f8fafc; min-width: 260px;
+    }
+    .cat-bar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1.5rem;
+      background: #0b1120; border-bottom: 1px solid #1e293b;
+    }
+    .cat-bar button {
+      padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid #334155;
+      background: #1e293b; color: #cbd5e1; cursor: pointer;
+    }
+    .cat-bar button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .workspace { flex: 1; display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; padding: 1.25rem 1.5rem; }
+    .sidebar { display: flex; flex-direction: column; gap: 0.65rem; }
+    .arme-card {
+      text-align: left; padding: 0.85rem; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #f1f5f9; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .arme-card.selected { border-color: #38bdf8; background: #172554; }
+    .arme-cat { font-size: 0.72rem; text-transform: uppercase; color: #38bdf8; }
+    .detail-panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.25rem; }
+    .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+    .detail-header h2 { margin: 0.35rem 0 0.2rem; }
+    .subtitle { margin: 0; color: #94a3b8; }
+    .pill { background: #0ea5e9; color: #082f49; font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px; }
+    .kpis { display: flex; gap: 1rem; }
+    .kpis > div { background: #0f172a; padding: 0.6rem 0.9rem; border-radius: 8px; border: 1px solid #334155; text-align: center; }
+    .kpis span { display: block; font-size: 0.75rem; color: #94a3b8; }
+    .kpis strong { font-size: 1.1rem; color: #38bdf8; }
+    .viewer-wrapper { margin: 1rem 0 1.25rem; border: 1px solid #334155; border-radius: 10px; overflow: hidden; background: #0b0f19; }
+    .viewer-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.85rem; background: #0f172a; border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 0.5rem; }
+    .viewer-badge { font-size: 0.8rem; color: #94a3b8; }
+    .viewer-actions { display: flex; gap: 0.5rem; }
+    .viewer-actions button { padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; }
+    .viewer-canvas { width: 100%; height: 420px; }
+    .viewer-info { padding: 0.55rem 0.85rem; font-size: 0.82rem; background: #172554; color: #bfdbfe; border-top: 1px solid #1e3a8a; }
+    .comp-list, .comp-sublist { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .comp-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem; }
+    .comp-header { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .comp-meta { color: #38bdf8; font-size: 0.85rem; }
+    .comp-desc { margin: 0.35rem 0 0; font-size: 0.88rem; color: #cbd5e1; }
+    @media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
+  [/file]
+[/template]
+
+[template private generateReadme(site : armurerieweb::SiteWebArmurerie)]
+  [file ('README.md', overwrite, 'UTF-8')]
+    # [site.titreSite.safe()/]
+
+    Application générée automatiquement depuis `catalogue_web.xmi` avec Acceleo 4.
+
+    ## Lancement
+    1. `npm install`
+    2. `npm run dev`
+    3. Placer vos modèles `.glb` / `.obj` dans `public/models/` (ex. `public/models/glock19.glb`).
+  [/file]
+[/template]

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/Armurerie3D/src" modelPluginID="Armurerie3D" modelName="Armurerieweb"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" importerID="org.eclipse.emf.importer.ecore"
+    complianceLevel="25.0" copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>armurerieweb.ecore</foreignModel>
+  <genPackages prefix="Armurerieweb" disposableProviderFactory="true" ecorePackage="armurerieweb.ecore#/">
+    <genClasses ecoreClass="armurerieweb.ecore#//SiteWebArmurerie">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SiteWebArmurerie/titreSite"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SiteWebArmurerie/nbTotalArmes"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//SiteWebArmurerie/categoriesMenu"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//SiteWebArmurerie/pagesArmes"/>
+    </genClasses>
+    <genClasses ecoreClass="armurerieweb.ecore#//MenuItem">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//MenuItem/libelle"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//MenuItem/slug"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//MenuItem/nbArmes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//MenuItem/description"/>
+    </genClasses>
+    <genClasses ecoreClass="armurerieweb.ecore#//PageDetailArme">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/identifiant"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/titre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/sousTitre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/nomCategorie"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/slugCategorie"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/paysOrigine"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/resume"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/poidsTotalGrammes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/nbComposants"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//PageDetailArme/scene3D"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//PageDetailArme/fichesComposants"/>
+    </genClasses>
+    <genClasses ecoreClass="armurerieweb.ecore#//SceneWebGL">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/urlModele"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/formatWeb"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/echelle"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/posX"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/posY"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/posZ"/>
+    </genClasses>
+    <genClasses ecoreClass="armurerieweb.ecore#//ComposantVue">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/materiau"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/poidsGrammes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/description"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/niveauProfondeur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/aSousComposants"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/urlModeleSpecifique"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//ComposantVue/sousPieces"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

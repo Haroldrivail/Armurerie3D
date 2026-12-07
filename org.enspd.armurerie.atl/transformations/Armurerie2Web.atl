@@ -1,0 +1,115 @@
+-- @path Armurerie=/Armurerie3D/model/Armurerie.ecore
+-- @path ArmurerieWeb=/Armurerie3D/model/armurerieweb.ecore
+
+module Armurerie2Web;
+create OUT : ArmurerieWeb from IN : Armurerie;
+
+-- Helper 1 : génère un identifiant URL propre (slug) à partir d'un libellé
+helper context String def : slugify() : String =
+	self.trim().toLower()
+		.regexReplaceAll('[éèêë]', 'e')
+		.regexReplaceAll('[àâ]', 'a')
+		.regexReplaceAll('ç', 'c')
+		.regexReplaceAll('[^a-z0-9]+', '-');
+
+-- Helper 2 : calcule récursivement le poids d'un composant et de ses sous-composants
+helper context Armurerie!Composant def : poidsRecursif() : Integer =
+	(if self.poidsGrammes.oclIsUndefined() then 0 else self.poidsGrammes endif) +
+	self.sousComposants->iterate(sc; acc : Integer = 0 | acc + sc.poidsRecursif());
+
+-- Helper 3 : calcule le poids total des composants d'une arme
+helper context Armurerie!Arme def : poidsTotal() : Integer =
+	self.composants->iterate(c; acc : Integer = 0 | acc + c.poidsRecursif());
+
+-- Helper 4 : compte récursivement toutes les pièces (composants + sous-composants)
+helper context Armurerie!Composant def : nbPiecesRecursif() : Integer =
+	1 + self.sousComposants->iterate(sc; acc : Integer = 0 | acc + sc.nbPiecesRecursif());
+
+helper context Armurerie!Arme def : nbTotalComposants() : Integer =
+	self.composants->iterate(c; acc : Integer = 0 | acc + c.nbPiecesRecursif());
+
+-- Helper 5 : calcule le niveau d'imbrication d'un composant dans l'arborescence (1 = racine)
+helper context OclAny def : profondeur() : Integer =
+	if self.oclIsKindOf(Armurerie!Composant) then
+		1 + self.refImmediateComposite().profondeur()
+	else
+		0
+	endif;
+
+-- Règle 1 (matched) : Catalogue -> SiteWebArmurerie
+rule Catalogue2SiteWeb {
+	from
+		c : Armurerie!Catalogue
+	to
+		s : ArmurerieWeb!SiteWebArmurerie (
+			titreSite <- c.nom,
+			nbTotalArmes <- c.armes->size(),
+			categoriesMenu <- c.categories,
+			pagesArmes <- c.armes
+		)
+}
+
+-- Règle 2 (matched) : Categorie -> MenuItem
+rule Categorie2MenuItem {
+	from
+		cat : Armurerie!Categorie
+	to
+		m : ArmurerieWeb!MenuItem (
+			libelle <- cat.nom,
+			slug <- cat.nom.slugify(),
+			nbArmes <- cat.armes->size(),
+			description <- if cat.description.oclIsUndefined() then '' else cat.description endif
+		)
+}
+
+-- Règle 3 (matched) : Arme -> PageDetailArme
+rule Arme2PageDetail {
+	from
+		a : Armurerie!Arme
+	to
+		p : ArmurerieWeb!PageDetailArme (
+			identifiant <- a.id,
+			titre <- a.nom,
+			sousTitre <- a.calibre + (if a.fabricant.oclIsUndefined() or a.fabricant = '' then '' else ' — ' + a.fabricant endif),
+			nomCategorie <- a.categorie.nom,
+			slugCategorie <- a.categorie.nom.slugify(),
+			paysOrigine <- if a.paysOrigine.oclIsUndefined() then '' else a.paysOrigine endif,
+			resume <- if a.description.oclIsUndefined() then '' else a.description endif,
+			poidsTotalGrammes <- a.poidsTotal(),
+			nbComposants <- a.nbTotalComposants(),
+			scene3D <- thisModule.Modele3D2SceneWebGL(a.modele3D),
+			fichesComposants <- a.composants
+		)
+}
+
+-- Règle 4 (lazy rule) : Modele3D -> SceneWebGL (appelée uniquement pour l'arme principale)
+lazy rule Modele3D2SceneWebGL {
+	from
+		m : Armurerie!Modele3D
+	to
+		sc : ArmurerieWeb!SceneWebGL (
+			urlModele <- m.cheminFichier,
+			formatWeb <- if m.format = #GLB then 'GLB' else if m.format = #OBJ then 'OBJ' else 'GLTF' endif endif,
+			echelle <- m.echelle,
+			posX <- m.positionX,
+			posY <- m.positionY,
+			posZ <- m.positionZ
+		)
+}
+
+-- Règle 5 (matched) : Composant -> ComposantVue
+rule Composant2ComposantVue {
+	from
+		comp : Armurerie!Composant
+	to
+		cv : ArmurerieWeb!ComposantVue (
+			nom <- comp.nom,
+			materiau <- if comp.materiau.oclIsUndefined() or comp.materiau = '' then '' else comp.materiau endif,
+			poidsGrammes <- comp.poidsGrammes,
+			description <- if comp.description.oclIsUndefined() then '' else comp.description endif,
+			niveauProfondeur <- comp.profondeur(),
+			aSousComposants <- comp.sousComposants->notEmpty(),
+			urlModeleSpecifique <- if comp.modele3D.oclIsUndefined() then '' else comp.modele3D.cheminFichier endif,
+			sousPieces <- comp.sousComposants
+		)
+}
