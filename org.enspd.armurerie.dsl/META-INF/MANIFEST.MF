@@ -1,0 +1,25 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.enspd.armurerie.dsl
+Bundle-ManifestVersion: 2
+Bundle-Name: org.enspd.armurerie.dsl
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: org.enspd.armurerie.dsl; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: Armurerie3D,
+ org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.xtext.xbase.lib;bundle-version="2.44.0",
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-25
+Export-Package: org.enspd.armurerie.dsl.services,
+ org.enspd.armurerie.dsl.serializer,
+ org.enspd.armurerie.dsl.parser.antlr,
+ org.enspd.armurerie.dsl.validation,
+ org.enspd.armurerie.dsl,
+ org.enspd.armurerie.dsl.scoping,
+ org.enspd.armurerie.dsl.formatting2,
+ org.enspd.armurerie.dsl.parser.antlr.internal,
+ org.enspd.armurerie.dsl.generator
+Import-Package: org.apache.log4j

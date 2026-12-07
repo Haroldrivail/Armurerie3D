@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/Armurerie3D/src" modelPluginID="Armurerie3D" modelName="Armurerie"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" importerID="org.eclipse.emf.importer.ecore"
+    complianceLevel="25.0" copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>Armurerie.ecore</foreignModel>
+  <genPackages prefix="Armurerie" disposableProviderFactory="true" ecorePackage="Armurerie.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Armurerie.ecore#//FormatFichier3D">
+      <genEnumLiterals ecoreEnumLiteral="Armurerie.ecore#//FormatFichier3D/GLTF"/>
+      <genEnumLiterals ecoreEnumLiteral="Armurerie.ecore#//FormatFichier3D/GLB"/>
+      <genEnumLiterals ecoreEnumLiteral="Armurerie.ecore#//FormatFichier3D/OBJ"/>
+    </genEnums>
+    <genClasses ecoreClass="Armurerie.ecore#//Catalogue">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Catalogue/nom"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Catalogue/categories"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Catalogue/armes"/>
+    </genClasses>
+    <genClasses ecoreClass="Armurerie.ecore#//Categorie">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Categorie/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Categorie/description"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Categorie/armes"/>
+    </genClasses>
+    <genClasses ecoreClass="Armurerie.ecore#//Arme">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/calibre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/fabricant"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/paysOrigine"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Arme/description"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Arme/categorie"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Arme/composants"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Arme/modele3D"/>
+    </genClasses>
+    <genClasses ecoreClass="Armurerie.ecore#//Composant">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Composant/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Composant/materiau"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Composant/poidsGrammes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Composant/description"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Composant/modele3D"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Armurerie.ecore#//Composant/sousComposants"/>
+    </genClasses>
+    <genClasses ecoreClass="Armurerie.ecore#//Modele3D">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/cheminFichier"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/format"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/echelle"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/positionX"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/positionY"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Armurerie.ecore#//Modele3D/positionZ"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

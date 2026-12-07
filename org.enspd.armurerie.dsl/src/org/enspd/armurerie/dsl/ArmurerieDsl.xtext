@@ -1,0 +1,47 @@
+grammar org.enspd.armurerie.dsl.ArmurerieDsl with org.eclipse.xtext.common.Terminals
+
+import "platform:/resource/Armurerie3D/model/Armurerie.ecore"
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+Catalogue returns Catalogue:
+	'catalogue' nom=STRING '{'
+		(categories+=Categorie | armes+=Arme)*
+	'}';
+
+Categorie returns Categorie:
+	'categorie' nom=STRING
+	('description' description=STRING)?;
+
+Arme returns Arme:
+	'arme' id=STRING nom=STRING '{'
+		'categorie' categorie=[Categorie|STRING]
+		'calibre' calibre=STRING
+		('fabricant' fabricant=STRING)?
+		('pays' paysOrigine=STRING)?
+		('description' description=STRING)?
+		modele3D=Modele3D
+		(composants+=Composant)+
+	'}';
+
+Composant returns Composant:
+	'composant' nom=STRING '{'
+		('materiau' materiau=STRING)?
+		('poids' poidsGrammes=EInt 'g')?
+		('description' description=STRING)?
+		(modele3D=Modele3D)?
+		(sousComposants+=Composant)*
+	'}';
+
+Modele3D returns Modele3D:
+	'modele3D' cheminFichier=STRING 'format' format=FormatFichier3D
+	('echelle' echelle=EDouble)?
+	('position' '(' positionX=EDouble ',' positionY=EDouble ',' positionZ=EDouble ')')?;
+
+enum FormatFichier3D returns FormatFichier3D:
+	GLTF = 'GLTF' | GLB = 'GLB' | OBJ = 'OBJ';
+
+EInt returns ecore::EInt:
+	'-'? INT;
+
+EDouble returns ecore::EDouble:
+	'-'? INT ('.' INT)?;

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<armurerie:Catalogue
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:armurerie="http://fr.univ.armes3d/armurerie"
+    nom="Armurerie 3D ENSPD">
+  <categories
+      nom="Pistolets"
+      description="Armes de poing semi-automatiques"
+      armes="glock-19 cz-75-sp01"/>
+  <categories
+      nom="Fusils d'assaut"
+      description="Fusils d'épaule à tir sélectif"
+      armes="hk416-a5"/>
+  <armes id="glock-19"
+      nom="Glock 19"
+      calibre="9x19mm"
+      fabricant="Glock"
+      paysOrigine="Autriche"
+      description="Pistolet compact à carcasse polymère."
+      categorie="//@categories.0">
+    <composants
+        nom="Canon"
+        materiau="Acier"
+        poidsGrammes="120"
+        description="Canon rayé de précision"/>
+    <composants
+        nom="Culasse"
+        materiau="Acier traité"
+        poidsGrammes="350"
+        description="Glissière supérieure usinée">
+      <sousComposants
+          nom="Percuteur"
+          materiau="Acier trempé"
+          poidsGrammes="15"
+          description="Pièce de percussion interne"/>
+    </composants>
+    <modele3D
+        cheminFichier="models/glock19.glb"
+        format="GLB"
+        echelle="0.2"/>
+  </armes>
+  <armes id="cz-75-sp01"
+      nom="CZ 75 SP-01"
+      calibre="9x19mm"
+      fabricant="Česká zbrojovka"
+      paysOrigine="République tchèque"
+      description="Pistolet tout acier ergonomique."
+      categorie="//@categories.0">
+    <composants
+        nom="Carcasse"
+        materiau="Acier forgé"
+        poidsGrammes="620"
+        description="Châssis inférieur"/>
+    <composants
+        nom="Chargeur"
+        materiau="Acier inoxydable"
+        poidsGrammes="140"
+        description="Chargeur haute capacité">
+      <sousComposants
+          nom="Ressort élévateur"
+          materiau="Acier à ressort"
+          poidsGrammes="25"
+          description="Ressort de planchette"/>
+    </composants>
+    <modele3D
+        cheminFichier="models/cz75.glb"
+        format="GLB"
+        echelle="0.2"/>
+  </armes>
+  <armes id="hk416-a5"
+      nom="HK416 A5"
+      calibre="5.56x45mm OTAN"
+      fabricant="Heckler &amp; Koch"
+      paysOrigine="Allemagne"
+      description="Fusil d'assaut à piston court."
+      categorie="//@categories.1">
+    <composants
+        nom="Garde-main"
+        materiau="Aluminium aéronautique"
+        poidsGrammes="410"
+        description="Garde-main flottant"/>
+    <composants
+        nom="Ensemble mobile"
+        materiau="Acier allié"
+        poidsGrammes="540"
+        description="Porteur et tête de culasse">
+      <sousComposants
+          nom="Extracteur"
+          materiau="Acier trempé"
+          poidsGrammes="30"
+          description="Griffe d'extraction"/>
+    </composants>
+    <modele3D
+        cheminFichier="models/hk416.glb"
+        format="GLB"
+        echelle="0.2"/>
+  </armes>
+</armurerie:Catalogue>

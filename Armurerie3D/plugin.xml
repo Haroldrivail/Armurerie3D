@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated Armurerie -->
+      <package
+            uri="http://fr.univ.armes3d/armurerie"
+            class="armurerie.ArmureriePackage"
+            genModel="model/Armurerie.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated armurerieweb -->
+      <package
+            uri="http://fr.univ.armes3d/armurerieweb"
+            class="armurerieweb.ArmureriewebPackage"
+            genModel="model/armurerieweb.genmodel"/>
+   </extension>
+
+</plugin>

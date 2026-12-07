@@ -1,0 +1,17 @@
+# Eclipse workspace metadata
+.metadata/
+
+# Compiled Java / Xtext binaries
+bin/
+*.class
+
+# Node / Vite dependencies and build output
+node_modules/
+dist/
+
+# Ancien dossier prototype
+Armurerie_project/
+
+# Logs and OS files
+*.log
+.DS_Store
