@@ -18,6 +18,12 @@ Arme returns Arme:
 		'calibre' calibre=STRING
 		('fabricant' fabricant=STRING)?
 		('pays' paysOrigine=STRING)?
+		('annee' anneeIntroduction=EInt)?
+		('longueur' longueurMm=EInt 'mm')?
+		('capacite' capaciteChargeur=EInt)?
+		('systeme' systemeFonctionnement=STRING)?
+		('portee' porteeEfficaceM=EInt 'm')?
+		('cadence' cadenceTirCpm=EInt)?
 		('description' description=STRING)?
 		modele3D=Modele3D
 		(composants+=Composant)+
@@ -25,9 +31,13 @@ Arme returns Arme:
 
 Composant returns Composant:
 	'composant' nom=STRING '{'
+		('id' id=STRING)?
+		('noeud3D' nomNoeud3D=STRING)?
 		('materiau' materiau=STRING)?
 		('poids' poidsGrammes=EInt 'g')?
+		('fonction' fonctionTechnique=STRING)?
 		('description' description=STRING)?
+		('eclatement' '(' eclatementX=EDouble ',' eclatementY=EDouble ',' eclatementZ=EDouble ')')?
 		(modele3D=Modele3D)?
 		(sousComposants+=Composant)*
 	'}';

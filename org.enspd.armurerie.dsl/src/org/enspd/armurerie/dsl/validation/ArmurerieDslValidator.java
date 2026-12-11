@@ -3,23 +3,104 @@
  */
 package org.enspd.armurerie.dsl.validation;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import org.eclipse.xtext.validation.Check;
+
+import armurerie.Arme;
+import armurerie.ArmureriePackage;
+import armurerie.Catalogue;
+import armurerie.Categorie;
+import armurerie.Composant;
+import armurerie.Modele3D;
 
 /**
- * This class contains custom validation rules. 
- *
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#validation
+ * Validateur DSL aligné sur les contraintes OCL (Armurerie.ocl).
  */
 public class ArmurerieDslValidator extends AbstractArmurerieDslValidator {
-	
-//	public static final String INVALID_NAME = "invalidName";
-//
-//	@Check
-//	public void checkGreetingStartsWithCapital(Greeting greeting) {
-//		if (!Character.isUpperCase(greeting.getName().charAt(0))) {
-//			warning("Name should start with a capital",
-//					ArmurerieDslPackage.Literals.GREETING__NAME,
-//					INVALID_NAME);
-//		}
-//	}
-	
+
+	public static final String EMPTY_NAME = "emptyName";
+	public static final String DUPLICATE_ID = "duplicateWeaponId";
+	public static final String MIN_COMPONENTS = "minTwoComponents";
+	public static final String NEGATIVE_WEIGHT = "negativeWeight";
+	public static final String INVALID_SCALE = "invalidScale";
+	public static final String COMPONENT_CYCLE = "componentCycle";
+
+	@Check
+	public void checkCatalogue(Catalogue catalogue) {
+		if (catalogue.getNom() == null || catalogue.getNom().trim().isEmpty()) {
+			error("Le nom du catalogue ne doit pas être vide.",
+					ArmureriePackage.Literals.CATALOGUE__NOM, EMPTY_NAME);
+		}
+		Set<String> seenIds = new HashSet<>();
+		for (Arme arme : catalogue.getArmes()) {
+			if (arme.getId() != null && !seenIds.add(arme.getId())) {
+				error("L'identifiant d'arme '" + arme.getId() + "' doit être unique dans le catalogue.",
+						arme, ArmureriePackage.Literals.ARME__ID, DUPLICATE_ID);
+			}
+		}
+	}
+
+	@Check
+	public void checkCategorie(Categorie categorie) {
+		if (categorie.getNom() == null || categorie.getNom().trim().isEmpty()) {
+			error("Le nom de la catégorie ne doit pas être vide.",
+					ArmureriePackage.Literals.CATEGORIE__NOM, EMPTY_NAME);
+		}
+	}
+
+	@Check
+	public void checkArme(Arme arme) {
+		if (arme.getNom() == null || arme.getNom().trim().isEmpty()) {
+			error("Le nom de l'arme est obligatoire.",
+					ArmureriePackage.Literals.ARME__NOM, EMPTY_NAME);
+		}
+		if (arme.getCalibre() == null || arme.getCalibre().trim().isEmpty()) {
+			error("Le calibre de l'arme est obligatoire.",
+					ArmureriePackage.Literals.ARME__CALIBRE, EMPTY_NAME);
+		}
+		if (arme.getComposants().size() < 2) {
+			error("Une arme doit posséder au moins 2 composants principaux (contrainte OCL).",
+					ArmureriePackage.Literals.ARME__COMPOSANTS, MIN_COMPONENTS);
+		}
+	}
+
+	@Check
+	public void checkComposant(Composant comp) {
+		if (comp.getNom() == null || comp.getNom().trim().isEmpty()) {
+			error("Le nom du composant ne doit pas être vide.",
+					ArmureriePackage.Literals.COMPOSANT__NOM, EMPTY_NAME);
+		}
+		if (comp.getPoidsGrammes() < 0) {
+			error("Le poids d'un composant doit être positif ou nul.",
+					ArmureriePackage.Literals.COMPOSANT__POIDS_GRAMMES, NEGATIVE_WEIGHT);
+		}
+		Set<Composant> visited = new HashSet<>();
+		if (hasCycle(comp, visited)) {
+			error("Boucle détectée dans l'arborescence des sous-composants.",
+					ArmureriePackage.Literals.COMPOSANT__SOUS_COMPOSANTS, COMPONENT_CYCLE);
+		}
+	}
+
+	private boolean hasCycle(Composant current, Set<Composant> visited) {
+		for (Composant child : current.getSousComposants()) {
+			if (!visited.add(child) || hasCycle(child, visited)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	@Check
+	public void checkModele3D(Modele3D modele) {
+		if (modele.getCheminFichier() == null || modele.getCheminFichier().trim().isEmpty()) {
+			error("Le chemin du fichier 3D est obligatoire.",
+					ArmureriePackage.Literals.MODELE3_D__CHEMIN_FICHIER, EMPTY_NAME);
+		}
+		if (modele.getEchelle() <= 0.0) {
+			error("L'échelle du modèle 3D doit être strictement positive.",
+					ArmureriePackage.Literals.MODELE3_D__ECHELLE, INVALID_SCALE);
+		}
+	}
 }

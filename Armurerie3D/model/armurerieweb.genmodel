@@ -21,10 +21,18 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/identifiant"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/titre"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/sousTitre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/calibre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/fabricant"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/nomCategorie"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/slugCategorie"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/paysOrigine"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/resume"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/anneeIntroduction"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/longueurMm"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/capaciteChargeur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/systemeFonctionnement"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/porteeEfficaceM"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/cadenceTirCpm"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/poidsTotalGrammes"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//PageDetailArme/nbComposants"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//PageDetailArme/scene3D"/>
@@ -39,13 +47,20 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//SceneWebGL/posZ"/>
     </genClasses>
     <genClasses ecoreClass="armurerieweb.ecore#//ComposantVue">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/identifiant"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/nomNoeud3D"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/materiau"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/poidsGrammes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/poidsCumuleGrammes"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/fonctionTechnique"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/description"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/niveauProfondeur"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/aSousComposants"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/urlModeleSpecifique"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/eclatementX"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/eclatementY"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute armurerieweb.ecore#//ComposantVue/eclatementZ"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference armurerieweb.ecore#//ComposantVue/sousPieces"/>
     </genClasses>
   </genPackages>
