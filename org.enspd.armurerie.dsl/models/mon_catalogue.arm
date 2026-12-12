@@ -1,0 +1,1524 @@
+catalogue "Armurerie 3D ENSPD" {
+	categorie "Pistolets" description "Armes de poing semi-automatiques à culasse mobile ou carcasse compacte."
+	categorie "Fusils d'assaut" description "Fusils d'épaule modulaires à tir sélectif chambrés en calibres intermédiaires."
+	categorie "Fusils de précision" description "Armes longues de précision à verrou ou semi-automatiques équipées d'optiques."
+	categorie "Pistolets-mitrailleurs" description "Armes automatiques compactes utilisant des munitions de pistolet ou PDW."
+	categorie "Fusils à pompe" description "Fusils à canon lisse à réarmement manuel par pompe ou semi-automatique."
+	categorie "Mitrailleuses légères" description "Armes d'appui collectif alimentées par bande à haute capacité."
+
+	arme "glock-19" "Glock 19" {
+		categorie "Pistolets"
+		calibre "9x19mm Parabellum"
+		fabricant "Glock Ges.m.b.H."
+		pays "Autriche"
+		annee 1988
+		longueur 185 mm
+		capacite 15
+		systeme "Court recul du canon (culasse calée, percussion lancée Safe Action)"
+		portee 50 m
+		cadence 40
+		description "Pistolet semi-automatique compact à carcasse polymère reconnu pour sa modularité mécanique et son système de sécurité intégré."
+		modele3D "models/glock19.glb" format GLB echelle 1.0
+		composant "Carcasse" {
+			id "g19-carcasse"
+			noeud3D "g19_carcasse"
+			materiau "Polymère haute résistance"
+			poids 190 g
+			fonction "Support structurel et guidage mécanique"
+			description "Châssis inférieur intégrant le rail d'accessoires Picatinny, la poignée texturée et les inserts acier."
+			eclatement (0.0, -0.35, 0.0)
+			composant "Bloc détente Safe Action" {
+				id "g19-detente"
+				noeud3D "g19_bloc_detente"
+				materiau "Acier embouti & polymère"
+				poids 42 g
+				fonction "Libération séquentielle des sécurités internes"
+				description "Mécanisme à trois sécurités automatiques empêchant tout départ involontaire."
+				eclatement (0.0, -0.25, 0.18)
+				composant "Ressort de rappel détente" {
+					id "g19-ressort-detente"
+					noeud3D "g19_ressort_detente"
+					materiau "Acier à ressort"
+					poids 4 g
+					fonction "Remise en position de la queue de détente"
+					description "Ressort hélicoïdal assurant le retour franc et le poids de départ constant."
+					eclatement (0.0, -0.18, 0.15)
+				}
+			}
+			composant "Verrou de chargeur" {
+				id "g19-verrou-chargeur"
+				noeud3D "g19_verrou_chargeur"
+				materiau "Polymère renforcé"
+				poids 6 g
+				fonction "Maintien et éjection du chargeur"
+				description "Bouton latéral réversible verrouillant le puits de chargeur."
+				eclatement (0.0, 0.0, 0.2)
+			}
+		}
+		composant "Culasse" {
+			id "g19-culasse"
+			noeud3D "g19_culasse"
+			materiau "Acier traité Tenifer"
+			poids 340 g
+			fonction "Obturation, extraction et réarmement"
+			description "Glissière supérieure usinée CNC abritant le canal du percuteur et la fenêtre d'éjection."
+			eclatement (0.0, 0.42, 0.0)
+			composant "Percuteur" {
+				id "g19-percuteur"
+				noeud3D "g19_percuteur"
+				materiau "Acier trempé"
+				poids 14 g
+				fonction "Mise à feu de l'amorce"
+				description "Tige usinée à percussion lancée circulant dans le canal axial de la culasse."
+				eclatement (-0.35, 0.18, 0.0)
+				composant "Ressort de percuteur" {
+					id "g19-ressort-percuteur"
+					noeud3D "g19_ressort_percuteur"
+					materiau "Acier à ressort"
+					poids 5 g
+					fonction "Stockage et restitution de l'énergie de percussion"
+					description "Ressort hélicoïdal comprimé lors du cycle de réarmement."
+					eclatement (-0.28, 0.12, 0.0)
+				}
+			}
+			composant "Extracteur externe" {
+				id "g19-extracteur"
+				noeud3D "g19_extracteur"
+				materiau "Acier allié"
+				poids 9 g
+				fonction "Extraction de l'étui et indicateur de chambre"
+				description "Griffe latérale saisissant la gorge de la douille après le tir."
+				eclatement (0.0, 0.15, 0.24)
+			}
+			composant "Organes de visée" {
+				id "g19-visee"
+				noeud3D "g19_organes_visee"
+				materiau "Acier luminescent"
+				poids 16 g
+				fonction "Alignement optique de la ligne de mire"
+				description "Ensemble guidon fixe et hausse crantée montés à queue d'aronde sur la glissière."
+				eclatement (0.0, 0.25, 0.0)
+			}
+		}
+		composant "Canon" {
+			id "g19-canon"
+			noeud3D "g19_canon"
+			materiau "Acier martelé à froid"
+			poids 115 g
+			fonction "Guidage et mise en rotation du projectile"
+			description "Tube à rayures polygonales optimisant l'étanchéité des gaz et la longévité."
+			eclatement (0.45, 0.15, 0.0)
+			composant "Chambre & rampe d'alimentation" {
+				id "g19-chambre"
+				noeud3D "g19_chambre"
+				materiau "Acier traité"
+				poids 35 g
+				fonction "Logement de la cartouche et verrouillage Browning"
+				description "Bloc culasse-canon verrouillé dans la fenêtre d'éjection."
+				eclatement (-0.15, 0.12, 0.0)
+			}
+			composant "Ensemble tige-guide & ressort récupérateur" {
+				id "g19-tige-guide"
+				noeud3D "g19_tige_guide"
+				materiau "Acier & polymère"
+				poids 24 g
+				fonction "Amortissement du recul et retour en batterie"
+				description "Double ressort concentrique logé sous le canon."
+				eclatement (0.25, -0.18, 0.0)
+			}
+		}
+		composant "Chargeur 15 coups" {
+			id "g19-chargeur"
+			noeud3D "g19_chargeur"
+			materiau "Polymère à âme acier"
+			poids 72 g
+			fonction "Alimentation verticale en munitions"
+			description "Boîtier double colonne amovible à fenêtre témoin de capacité."
+			eclatement (-0.15, -0.55, 0.0)
+			composant "Ressort élévateur" {
+				id "g19-ressort-charg"
+				noeud3D "g19_ressort_chargeur"
+				materiau "Acier à ressort"
+				poids 18 g
+				fonction "Poussée ascendante des cartouches"
+				description "Ressort en Z à haute endurance mécanique."
+				eclatement (0.0, -0.22, 0.0)
+				composant "Planchette élévatrice" {
+					id "g19-planchette"
+					noeud3D "g19_planchette"
+					materiau "Polymère haute densité"
+					poids 6 g
+					fonction "Interface de poussée et activation de l'arrêtoir"
+					description "Pièce supérieure guidant la dernière cartouche et bloquant la culasse en fin de chargeur."
+					eclatement (0.0, 0.22, 0.0)
+				}
+			}
+		}
+	}
+	arme "cz-75-sp01" "CZ 75 SP-01" {
+		categorie "Pistolets"
+		calibre "9x19mm Parabellum"
+		fabricant "Česká zbrojovka"
+		pays "République tchèque"
+		annee 2005
+		longueur 207 mm
+		capacite 18
+		systeme "Court recul du canon, platine simple/double action (SA/DA)"
+		portee 50 m
+		cadence 40
+		description "Pistolet tout acier à rails internes inversés offrant un relèvement réduit et une ergonomie de référence."
+		modele3D "models/cz75.glb" format GLB echelle 1.0
+		composant "Carcasse tout acier" {
+			id "cz-carcasse"
+			noeud3D "cz_carcasse"
+			materiau "Acier forgé"
+			poids 520 g
+			fonction "Châssis lourd absorbant le recul"
+			description "Carcasse avec rail Picatinny intégral et queue de castor prolongée."
+			eclatement (0.0, -0.35, 0.0)
+			composant "Chien externe & platine SA/DA" {
+				id "cz-marteau"
+				noeud3D "cz_marteau"
+				materiau "Acier usiné"
+				poids 55 g
+				fonction "Percussion par marteau externe"
+				description "Ensemble chien squelettisé et gâchette permettant le tir en simple ou double action."
+				eclatement (-0.28, 0.15, 0.0)
+				composant "Grand ressort de chien" {
+					id "cz-ressort-chien"
+					noeud3D "cz_ressort_chien"
+					materiau "Acier à ressort"
+					poids 12 g
+					fonction "Énergie de basculement du chien"
+					description "Ressort hélicoïdal logé dans le dos de la crosse."
+					eclatement (0.0, -0.25, 0.0)
+				}
+			}
+			composant "Plaquettes de crosse" {
+				id "cz-plaquettes"
+				noeud3D "cz_plaquettes"
+				materiau "Caoutchouc / Aluminium"
+				poids 48 g
+				fonction "Préhension ergonomique antidérapante"
+				description "Panneaux latéraux vissés épousant la paume."
+				eclatement (0.0, -0.1, 0.25)
+			}
+		}
+		composant "Culasse à profil bas" {
+			id "cz-culasse"
+			noeud3D "cz_culasse"
+			materiau "Acier allié nitruré"
+			poids 310 g
+			fonction "Guidage sur rails internes de la carcasse"
+			description "Glissière fine coulissant à l'intérieur des rails du châssis pour abaisser l'axe du canon."
+			eclatement (0.0, 0.42, 0.0)
+			composant "Percuteur inertiel" {
+				id "cz-percuteur"
+				noeud3D "cz_percuteur"
+				materiau "Acier trempé"
+				poids 12 g
+				fonction "Transmission de l'impact du chien à l'amorce"
+				description "Percuteur protégé par une sûreté de blocage automatique."
+				eclatement (-0.3, 0.15, 0.0)
+			}
+			composant "Hausse & guidon tritium" {
+				id "cz-visee"
+				noeud3D "cz_visee"
+				materiau "Acier phosphaté"
+				poids 18 g
+				fonction "Visée haute visibilité"
+				description "Organes métalliques 3 points à queue d'aronde."
+				eclatement (0.0, 0.25, 0.0)
+			}
+		}
+		composant "Canon lourd match" {
+			id "cz-canon"
+			noeud3D "cz_canon"
+			materiau "Acier forgé à froid"
+			poids 135 g
+			fonction "Précision balistique accrue"
+			description "Canon de 114 mm à verrouillage par double tenon supérieur."
+			eclatement (0.45, 0.15, 0.0)
+			composant "Tige-guide & ressort récupérateur" {
+				id "cz-ressort-recup"
+				noeud3D "cz_ressort_recup"
+				materiau "Acier"
+				poids 25 g
+				fonction "Rappel de culasse"
+				description "Ressort principal calibré pour munitions 9mm OTAN."
+				eclatement (0.25, -0.18, 0.0)
+			}
+		}
+		composant "Chargeur acier 18 coups" {
+			id "cz-chargeur"
+			noeud3D "cz_chargeur"
+			materiau "Acier inoxydable"
+			poids 95 g
+			fonction "Alimentation haute capacité"
+			description "Chargeur métallique à talon polymère élargi."
+			eclatement (-0.15, -0.55, 0.0)
+			composant "Ressort élévateur" {
+				id "cz-ressort-charg"
+				noeud3D "cz_ressort_chargeur"
+				materiau "Acier à ressort"
+				poids 22 g
+				fonction "Élévation régulière des cartouches"
+				description "Ressort spiral en acier traité."
+				eclatement (0.0, -0.2, 0.0)
+				composant "Planchette anti-bascule" {
+					id "cz-planchette"
+					noeud3D "cz_planchette"
+					materiau "Polymère haute densité"
+					poids 8 g
+					fonction "Guidage et maintien d'alignement"
+					description "Évite le coincement de la pile de cartouches."
+					eclatement (0.0, 0.2, 0.0)
+				}
+			}
+		}
+	}
+	arme "beretta-92fs" "Beretta 92FS" {
+		categorie "Pistolets"
+		calibre "9x19mm Parabellum"
+		fabricant "Fabbrica d'Armi Pietro Beretta"
+		pays "Italie"
+		annee 1985
+		longueur 217 mm
+		capacite 15
+		systeme "Verrouillage par bloc tombant, culasse ouverte, SA/DA"
+		portee 50 m
+		cadence 40
+		description "Pistolet réglementaire célèbre pour sa culasse largement ouverte supprimant presque tout défaut d'éjection."
+		modele3D "models/beretta92fs.glb" format GLB echelle 1.0
+		composant "Carcasse alliage léger" {
+			id "b92-carcasse"
+			noeud3D "b92_carcasse"
+			materiau "Aluminium aéronautique 7075"
+			poids 330 g
+			fonction "Structure allégée et pontet de combat"
+			description "Carcasse anodisée noire intégrant le pontet carré et la crosse ouverte."
+			eclatement (0.0, -0.35, 0.0)
+			composant "Ensemble détente & tringle" {
+				id "b92-detente"
+				noeud3D "b92_detente"
+				materiau "Acier bruni"
+				poids 45 g
+				fonction "Actionnement SA/DA"
+				description "Tringle latérale apparente reliant la queue de détente au mécanisme de chien."
+				eclatement (0.0, -0.2, 0.2)
+			}
+			composant "Chien externe" {
+				id "b92-chien"
+				noeud3D "b92_chien"
+				materiau "Acier forgé"
+				poids 38 g
+				fonction "Percussion mécanique"
+				description "Marteau externe muni d'un cran de demi-armé."
+				eclatement (-0.3, 0.15, 0.0)
+			}
+		}
+		composant "Culasse ouverte" {
+			id "b92-culasse"
+			noeud3D "b92_culasse"
+			materiau "Acier chromé-molybdène"
+			poids 345 g
+			fonction "Dégagement maximal de l'éjection"
+			description "Glissière évidée sur le dessus laissant apparaître le canon lors du cycle."
+			eclatement (0.0, 0.42, 0.0)
+			composant "Sûreté ambidextre / decocking" {
+				id "b92-surete"
+				noeud3D "b92_surete"
+				materiau "Acier"
+				poids 24 g
+				fonction "Désarmement sécurisé du chien"
+				description "Levier bilatéral escamotant le percuteur rotatif."
+				eclatement (-0.28, 0.12, 0.2)
+				composant "Percuteur en deux parties" {
+					id "b92-percuteur"
+					noeud3D "b92_percuteur"
+					materiau "Acier trempé"
+					poids 11 g
+					fonction "Sécurité anti-percussion accidentelle"
+					description "Tige avant et tambour arrière désolidarisés en position de sûreté."
+					eclatement (-0.25, 0.15, 0.0)
+				}
+			}
+		}
+		composant "Canon à verrou tombant" {
+			id "b92-canon"
+			noeud3D "b92_canon"
+			materiau "Acier chromé intérieurement"
+			poids 155 g
+			fonction "Mouvement axial linéaire sans basculement"
+			description "Canon guidé en ligne droite avec bloc oscillant inférieur."
+			eclatement (0.45, 0.15, 0.0)
+			composant "Bloc de verrouillage oscillant" {
+				id "b92-bloc-verrou"
+				noeud3D "b92_bloc_verrou"
+				materiau "Acier haute ténacité"
+				poids 32 g
+				fonction "Solidarisation canon-culasse au départ du coup"
+				description "Pièce à deux ailettes basculant verticalement sous le canon."
+				eclatement (-0.1, -0.18, 0.0)
+			}
+		}
+		composant "Chargeur 15 coups" {
+			id "b92-chargeur"
+			noeud3D "b92_chargeur"
+			materiau "Acier traité PVD"
+			poids 82 g
+			fonction "Stockage des munitions"
+			description "Chargeur bimétal à corps percé de trous témoins."
+			eclatement (-0.15, -0.55, 0.0)
+			composant "Ressort élévateur" {
+				id "b92-ressort-charg"
+				noeud3D "b92_ressort_chargeur"
+				materiau "Acier à ressort"
+				poids 18 g
+				fonction "Poussée verticale"
+				description "Ressort plat spiral."
+				eclatement (0.0, -0.2, 0.0)
+			}
+		}
+	}
+	arme "hk416-a5" "HK416 A5" {
+		categorie "Fusils d'assaut"
+		calibre "5.56x45mm OTAN"
+		fabricant "Heckler & Koch"
+		pays "Allemagne"
+		annee 2013
+		longueur 805 mm
+		capacite 30
+		systeme "Emprunt de gaz à piston court, culasse rotative à 7 tenons"
+		portee 400 m
+		cadence 850
+		description "Fusil d'assaut modulaire à piston à course courte limitant l'encrassement du boîtier et la chauffe de la culasse."
+		modele3D "models/hk416.glb" format GLB echelle 1.0
+		composant "Boîtier supérieur & inférieur" {
+			id "hk416-boitier"
+			noeud3D "hk416_boitier"
+			materiau "Aluminium forgé 7075-T6"
+			poids 780 g
+			fonction "Châssis principal et commandes ambidextres"
+			description "Ensemble Upper/Lower usiné avec rail Picatinny continu STANAG 4694."
+			eclatement (0.0, 0.15, 0.0)
+			composant "Ensemble mobile (Bolt Carrier Group)" {
+				id "hk416-ensemble-mobile"
+				noeud3D "hk416_ensemble_mobile"
+				materiau "Acier allié"
+				poids 340 g
+				fonction "Cyclage, chambrage et verrouillage"
+				description "Transporteur monobloc recevant la poussée du piston."
+				eclatement (-0.25, 0.28, 0.18)
+				composant "Tête de culasse rotative" {
+					id "hk416-tete-culasse"
+					noeud3D "hk416_tete_culasse"
+					materiau "Acier cémenté"
+					poids 95 g
+					fonction "Verrouillage par rotation à 7 tenons"
+					description "Tête rotative supportant les pressions d'épreuve 5.56mm."
+					eclatement (0.25, 0.1, 0.15)
+					composant "Griffe d'extracteur" {
+						id "hk416-extracteur"
+						noeud3D "hk416_extracteur"
+						materiau "Acier trempé"
+						poids 14 g
+						fonction "Extraction positive de la douille"
+						description "Griffe renforcée avec ressort double spire."
+						eclatement (0.0, 0.12, 0.18)
+					}
+				}
+				composant "Percuteur principal" {
+					id "hk416-percuteur"
+					noeud3D "hk416_percuteur"
+					materiau "Acier chrome-vanadium"
+					poids 18 g
+					fonction "Mise à feu axiale"
+					description "Tige traversant le transporteur jusqu'à l'amorce."
+					eclatement (-0.25, 0.12, 0.0)
+				}
+			}
+			composant "Bloc détente & sélecteur" {
+				id "hk416-detente"
+				noeud3D "hk416_detente"
+				materiau "Acier trempé"
+				poids 110 g
+				fonction "Sélection sûreté / semi / rafale"
+				description "Commandes ambidextres utilisables même chien désarmé."
+				eclatement (0.0, -0.22, 0.0)
+			}
+		}
+		composant "Ensemble canon & piston court" {
+			id "hk416-canon-piston"
+			noeud3D "hk416_canon_piston"
+			materiau "Acier martelé à froid"
+			poids 890 g
+			fonction "Propulsion balistique et régulation des gaz"
+			description "Canon flottant de 14,5 pouces associé au régulateur d'emprunt de gaz à 2 positions."
+			eclatement (0.55, 0.18, 0.0)
+			composant "Piston à course courte" {
+				id "hk416-piston"
+				noeud3D "hk416_piston"
+				materiau "Acier inoxydable"
+				poids 145 g
+				fonction "Transmission mécanique sans gaz chauds dans le boîtier"
+				description "Piston et tige-poussoir isolant les résidus de poudre."
+				eclatement (0.0, 0.26, 0.0)
+			}
+			composant "Cache-flamme à 4 fentes" {
+				id "hk416-cache-flamme"
+				noeud3D "hk416_cache_flamme"
+				materiau "Acier phosphaté"
+				poids 65 g
+				fonction "Réduction de la signature lumineuse"
+				description "Monté sur filetage M15x1 en bout de bouche."
+				eclatement (0.35, 0.0, 0.0)
+			}
+		}
+		composant "Garde-main Quad-Rail flottant" {
+			id "hk416-gardemain"
+			noeud3D "hk416_gardemain"
+			materiau "Aluminium anodisé"
+			poids 390 g
+			fonction "Interface accessoires sans contrainte sur le canon"
+			description "Garde-main démontable via vis captive de verrouillage."
+			eclatement (0.38, 0.0, 0.25)
+		}
+		composant "Crosse télescopique 6 positions" {
+			id "hk416-crosse"
+			noeud3D "hk416_crosse"
+			materiau "Polymère renforcé fibre de verre"
+			poids 340 g
+			fonction "Appui épaule réglable et logement tampon"
+			description "Crosse Slim Line intégrant le tube tampon et son ressort amortisseur."
+			eclatement (-0.55, 0.0, 0.0)
+			composant "Tampon & ressort récupérateur" {
+				id "hk416-tampon"
+				noeud3D "hk416_tampon"
+				materiau "Acier & tungstène"
+				poids 130 g
+				fonction "Amortissement de fin de course"
+				description "Masse interne anti-rebond dans le tube de crosse."
+				eclatement (-0.25, 0.15, 0.0)
+			}
+		}
+		composant "Chargeur STANAG 30 coups" {
+			id "hk416-chargeur"
+			noeud3D "hk416_chargeur"
+			materiau "Polymère translucide / acier"
+			poids 145 g
+			fonction "Alimentation 5.56x45mm"
+			description "Chargeur compatible norme OTAN à fenêtre latérale."
+			eclatement (0.0, -0.5, 0.0)
+			composant "Ressort de chargeur" {
+				id "hk416-ressort-charg"
+				noeud3D "hk416_ressort_chargeur"
+				materiau "Acier inoxydable"
+				poids 28 g
+				fonction "Poussée de la colonne de 30 cartouches"
+				description "Ressort multi-spires traité anticorrosion."
+				eclatement (0.0, -0.2, 0.0)
+			}
+		}
+	}
+	arme "akm-47" "AKM (AK-47)" {
+		categorie "Fusils d'assaut"
+		calibre "7.62x39mm"
+		fabricant "Kalashnikov Concern (Izhmash)"
+		pays "Russie"
+		annee 1959
+		longueur 880 mm
+		capacite 30
+		systeme "Emprunt de gaz à piston long, culasse rotative à 2 tenons"
+		portee 350 m
+		cadence 600
+		description "Fusil d'assaut emblématique à boîtier en tôle emboutie, conçu pour une tolérance mécanique extrême aux environnements hostiles."
+		modele3D "models/akm47.glb" format GLB echelle 1.0
+		composant "Boîtier en tôle emboutie" {
+			id "akm-boitier"
+			noeud3D "akm_boitier"
+			materiau "Acier embouti 1 mm"
+			poids 820 g
+			fonction "Structure centrale à capot supérieur amovible"
+			description "Boîtier riveté avec rail latéral de maintien des guides de culasse."
+			eclatement (0.0, 0.1, 0.0)
+			composant "Ensemble mobile & piston long" {
+				id "akm-piston-mobile"
+				noeud3D "akm_piston_mobile"
+				materiau "Acier chromé"
+				poids 410 g
+				fonction "Cycles d'ouverture, extraction et réarmement"
+				description "Transporteur solidaire de la longue tige de piston à gaz."
+				eclatement (0.0, 0.35, 0.2)
+				composant "Tête de culasse à 2 tenons" {
+					id "akm-culasse"
+					noeud3D "akm_culasse"
+					materiau "Acier forgé"
+					poids 105 g
+					fonction "Verrouillage rotatif robuste"
+					description "Culasse cylindrique à extracteur large et percuteur flottant."
+					eclatement (0.2, 0.1, 0.15)
+					composant "Percuteur libre" {
+						id "akm-percuteur"
+						noeud3D "akm_percuteur"
+						materiau "Acier trempé"
+						poids 15 g
+						fonction "Impact sur l'amorce Berdan/Boxer"
+						description "Percuteur maintenu par goupille transversale."
+						eclatement (-0.2, 0.12, 0.0)
+					}
+				}
+			}
+			composant "Ressort récupérateur télescopique" {
+				id "akm-ressort-recup"
+				noeud3D "akm_ressort_recup"
+				materiau "Acier à ressort"
+				poids 75 g
+				fonction "Guidage et retour de l'ensemble mobile"
+				description "Guide articulé verrouillant également le capot supérieur."
+				eclatement (-0.25, 0.25, 0.0)
+			}
+		}
+		composant "Canon & tube à gaz" {
+			id "akm-canon"
+			noeud3D "akm_canon"
+			materiau "Acier chromé"
+			poids 940 g
+			fonction "Balistique 7.62x39mm et guidage du piston"
+			description "Canon de 415 mm muni d'un compensateur biseauté en bouche."
+			eclatement (0.55, 0.12, 0.0)
+			composant "Compensateur biseauté" {
+				id "akm-compensateur"
+				noeud3D "akm_compensateur"
+				materiau "Acier phosphaté"
+				poids 45 g
+				fonction "Compensation du relèvement latéral"
+				description "Embout vissé orienté pour contrer le couple au tir."
+				eclatement (0.32, 0.0, 0.0)
+			}
+		}
+		composant "Crosse & garde-main en bois lamellé" {
+			id "akm-garnitures"
+			noeud3D "akm_garnitures"
+			materiau "Bois de bouleau lamellé-collé"
+			poids 520 g
+			fonction "Isolation thermique et ergonomie"
+			description "Crosse fixe inclinée et fût bois assurant la prise en main."
+			eclatement (-0.5, -0.08, 0.0)
+		}
+		composant "Chargeur courbe 30 coups" {
+			id "akm-chargeur"
+			noeud3D "akm_chargeur"
+			materiau "Acier nervuré"
+			poids 320 g
+			fonction "Alimentation des munitions coniques 7.62x39mm"
+			description "Chargeur banane emblématique en acier embouti nervuré."
+			eclatement (0.0, -0.52, 0.0)
+			composant "Ressort élévateur" {
+				id "akm-ressort-charg"
+				noeud3D "akm_ressort_chargeur"
+				materiau "Acier à ressort"
+				poids 35 g
+				fonction "Alimentation fiable sous forte courbure"
+				description "Ressort spiral à haute tension."
+				eclatement (0.0, -0.22, 0.0)
+			}
+		}
+	}
+	arme "fn-scar-l" "FN SCAR-L" {
+		categorie "Fusils d'assaut"
+		calibre "5.56x45mm OTAN"
+		fabricant "FN Herstal"
+		pays "Belgique"
+		annee 2009
+		longueur 850 mm
+		capacite 30
+		systeme "Emprunt de gaz à piston court, boîtier supérieur monolithique"
+		portee 500 m
+		cadence 625
+		description "Fusil d'assaut modulaire à boîtier supérieur en aluminium extrudé et changement rapide de canon."
+		modele3D "models/fn_scar_l.glb" format GLB echelle 1.0
+		composant "Boîtier supérieur monolithique" {
+			id "scar-upper"
+			noeud3D "scar_upper"
+			materiau "Aluminium extrudé FDE"
+			poids 860 g
+			fonction "Colonne vertébrale rigide avec rail continu"
+			description "Upper monobloc intégrant quatre rails Picatinny et le canal de glissement de culasse."
+			eclatement (0.0, 0.28, 0.0)
+			composant "Transporteur de culasse" {
+				id "scar-ensemble-mobile"
+				noeud3D "scar_ensemble_mobile"
+				materiau "Acier traité"
+				poids 360 g
+				fonction "Masse oscillante et régularité de cadence"
+				description "Ensemble mobile lourd intégrant le ressort récupérateur supérieur."
+				eclatement (-0.2, 0.25, 0.18)
+				composant "Tête de culasse multi-tenons" {
+					id "scar-culasse"
+					noeud3D "scar_culasse"
+					materiau "Acier haute résistance"
+					poids 92 g
+					fonction "Verrouillage et éjection"
+					description "Culasse rotative à éjecteur à ressort."
+					eclatement (0.22, 0.1, 0.14)
+					composant "Percuteur" {
+						id "scar-percuteur"
+						noeud3D "scar_percuteur"
+						materiau "Acier trempé"
+						poids 16 g
+						fonction "Percussion axiale"
+						description "Percuteur monté avec ressort anti-rebond."
+						eclatement (-0.2, 0.12, 0.0)
+					}
+				}
+			}
+		}
+		composant "Boîtier inférieur & bloc détente" {
+			id "scar-lower"
+			noeud3D "scar_lower"
+			materiau "Polymère FDE haute densité"
+			poids 380 g
+			fonction "Logement du bloc détente et puits de chargeur"
+			description "Lower polymère allégé à sélecteur de tir ambidextre."
+			eclatement (0.0, -0.25, 0.0)
+		}
+		composant "Canon interchangeable & bloc gaz" {
+			id "scar-canon"
+			noeud3D "scar_canon"
+			materiau "Acier martelé à froid"
+			poids 840 g
+			fonction "Changement rapide de longueur de canon"
+			description "Canon fixé par 6 vis Torx avec régulateur à 2 crans."
+			eclatement (0.55, 0.12, 0.0)
+			composant "Piston à gaz réglable" {
+				id "scar-piston"
+				noeud3D "scar_piston"
+				materiau "Acier inoxydable"
+				poids 130 g
+				fonction "Adaptation standard ou réducteur de son"
+				description "Régulateur rotatif frontal accessible sans outil."
+				eclatement (0.0, 0.25, 0.0)
+			}
+		}
+		composant "Crosse pliante & télescopique" {
+			id "scar-crosse"
+			noeud3D "scar_crosse"
+			materiau "Polymère FDE"
+			poids 430 g
+			fonction "Réglage longueur et appui-joue"
+			description "Crosse repliable latéralement avec appui-joue réglable en hauteur."
+			eclatement (-0.55, 0.0, 0.0)
+		}
+		composant "Chargeur acier 30 coups" {
+			id "scar-chargeur"
+			noeud3D "scar_chargeur"
+			materiau "Acier traité sable"
+			poids 180 g
+			fonction "Alimentation 5.56mm"
+			description "Chargeur type STANAG à revêtement basse friction."
+			eclatement (0.0, -0.5, 0.0)
+		}
+	}
+	arme "ai-awm" "Accuracy International AWM" {
+		categorie "Fusils de précision"
+		calibre ".338 Lapua Magnum"
+		fabricant "Accuracy International"
+		pays "Royaume-Uni"
+		annee 1996
+		longueur 1230 mm
+		capacite 5
+		systeme "Répétition manuelle à verrou rotatif à 6 tenons"
+		portee 1500 m
+		cadence 15
+		description "Fusil de précision longue distance bâti sur un châssis poutre en aluminium avec crosse polymère verte emblématique."
+		modele3D "models/awm.glb" format GLB echelle 1.0
+		composant "Châssis poutre & crosse" {
+			id "awm-chassis"
+			noeud3D "awm_chassis"
+			materiau "Aluminium 6082 & polymère olive"
+			poids 1950 g
+			fonction "Rigidité absolue de l'action et bedding aluminium"
+			description "Poutre centrale usinée sur laquelle sont boulonnées les coques polymère et le bipied."
+			eclatement (0.0, -0.3, 0.0)
+			composant "Bipied réglable frontal" {
+				id "awm-bipied"
+				noeud3D "awm_bipied"
+				materiau "Acier & aluminium"
+				poids 480 g
+				fonction "Stabilisation au sol sur poste de tir"
+				description "Bipied repliable à jambes télescopiques crantées."
+				eclatement (0.45, -0.35, 0.0)
+			}
+			composant "Détente match réglable" {
+				id "awm-detente"
+				noeud3D "awm_detente"
+				materiau "Acier rectifié"
+				poids 120 g
+				fonction "Départ net à double bossette"
+				description "Mécanisme réglable de 1,5 à 2 kg."
+				eclatement (-0.1, -0.25, 0.0)
+			}
+		}
+		composant "Boîtier de culasse & verrou" {
+			id "awm-boitier-verrou"
+			noeud3D "awm_verrou"
+			materiau "Acier usiné haute résistance"
+			poids 980 g
+			fonction "Verrouillage manuel de précision à 60°"
+			description "Boîtier à fond plat collé et vissé au châssis aluminium."
+			eclatement (-0.1, 0.3, 0.0)
+			composant "Corps de culasse à 6 tenons" {
+				id "awm-culasse-corps"
+				noeud3D "awm_culasse_corps"
+				materiau "Acier inoxydable"
+				poids 390 g
+				fonction "Verrouillage symétrique haute pression"
+				description "Culasse cannelée anti-givre à ouverture à 60 degrés."
+				eclatement (0.0, 0.25, 0.22)
+				composant "Percuteur & ressort haute vitesse" {
+					id "awm-percuteur"
+					noeud3D "awm_percuteur"
+					materiau "Acier au chrome"
+					poids 58 g
+					fonction "Temps de percussion ultra-court (lock time)"
+					description "Réduit les micro-mouvements entre le lâcher et la mise à feu."
+					eclatement (-0.25, 0.15, 0.0)
+				}
+			}
+		}
+		composant "Canon lourd flottant cannelé" {
+			id "awm-canon"
+			noeud3D "awm_canon"
+			materiau "Acier inoxydable match"
+			poids 2150 g
+			fonction "Stabilité vibratoire et dissipation thermique"
+			description "Canon de 686 mm entièrement flottant terminé par un frein de bouche double chambre."
+			eclatement (0.6, 0.15, 0.0)
+			composant "Frein de bouche double chicane" {
+				id "awm-frein-bouche"
+				noeud3D "awm_frein_bouche"
+				materiau "Acier allié"
+				poids 190 g
+				fonction "Réduction du recul du .338 Lapua"
+				description "Déflecteurs latéraux diminuant l'énergie ressentie de plus de 40 %."
+				eclatement (0.35, 0.0, 0.0)
+			}
+		}
+		composant "Lunette tactique 5-25x56" {
+			id "awm-lunette"
+			noeud3D "awm_lunette"
+			materiau "Aluminium aéronautique & verre ED"
+			poids 960 g
+			fonction "Visée optique longue portée"
+			description "Optique à grossissement variable montée sur rail 20 MOA."
+			eclatement (0.0, 0.55, 0.0)
+			composant "Tube optique & lentilles traitées" {
+				id "awm-tube-optique"
+				noeud3D "awm_tube_optique"
+				materiau "Verre multicouche & aluminium"
+				poids 640 g
+				fonction "Transmission lumineuse et clarté à 1500 m"
+				description "Ensemble objectif 56 mm et oculaire à réglage dioptrique."
+				eclatement (0.0, 0.22, 0.0)
+				composant "Tourelles micrométriques (Mil)" {
+					id "awm-tourelles"
+					noeud3D "awm_tourelles"
+					materiau "Laiton & aluminium anodisé"
+					poids 140 g
+					fonction "Correction balistique élévation/dérive"
+					description "Tambours gradués par clics de 0,1 mrad."
+					eclatement (0.0, 0.22, 0.15)
+				}
+			}
+		}
+		composant "Chargeur acier 5 coups" {
+			id "awm-chargeur"
+			noeud3D "awm_chargeur"
+			materiau "Acier embouti"
+			poids 220 g
+			fonction "Alimentation linéaire en .338 LM"
+			description "Chargeur amovible simple pile."
+			eclatement (0.0, -0.45, 0.0)
+		}
+	}
+	arme "barrett-m82a1" "Barrett M82A1" {
+		categorie "Fusils de précision"
+		calibre "12.7x99mm OTAN (.50 BMG)"
+		fabricant "Barrett Firearms Manufacturing"
+		pays "États-Unis"
+		annee 1989
+		longueur 1448 mm
+		capacite 10
+		systeme "Semi-automatique à long recul du canon"
+		portee 1800 m
+		cadence 25
+		description "Fusil anti-matériel de gros calibre utilisant le recul du canon sur ressorts amortisseurs pour absorber l'énergie du .50 BMG."
+		modele3D "models/barrett_m82a1.glb" format GLB echelle 1.0
+		composant "Boîtier supérieur & inférieur" {
+			id "m82-chassis"
+			noeud3D "m82_chassis"
+			materiau "Acier embouti & usiné"
+			poids 4200 g
+			fonction "Guidage du long recul du canon"
+			description "Structure en deux demi-coques assemblées par goupilles."
+			eclatement (0.0, 0.0, 0.0)
+			composant "Culasse massive & transporteur" {
+				id "m82-ensemble-mobile"
+				noeud3D "m82_ensemble_mobile"
+				materiau "Acier allié"
+				poids 1350 g
+				fonction "Verrouillage et absorption cinétique"
+				description "Ensemble mobile guidé par deux ressorts récupérateurs parallèles."
+				eclatement (-0.3, 0.3, 0.18)
+				composant "Tête rotative à 3 tenons" {
+					id "m82-tete-culasse"
+					noeud3D "m82_tete_culasse"
+					materiau "Acier cémenté"
+					poids 310 g
+					fonction "Maintien de la pression .50 BMG"
+					description "Tête de verrouillage surdimensionnée."
+					eclatement (0.2, 0.1, 0.15)
+				}
+			}
+			composant "Bipied lourd amovible" {
+				id "m82-bipied"
+				noeud3D "m82_bipied"
+				materiau "Acier tubulaire"
+				poids 1100 g
+				fonction "Support frontal haute charge"
+				description "Bipied dérivé de supports de mitrailleuse."
+				eclatement (0.45, -0.4, 0.0)
+			}
+		}
+		composant "Canon lourd mobile 737 mm" {
+			id "m82-canon"
+			noeud3D "m82_canon"
+			materiau "Acier chrome-molybdène"
+			poids 3800 g
+			fonction "Recul contrôlé sur double ressort amortisseur"
+			description "Canon cannelé reculant d'environ 25 mm au tir."
+			eclatement (0.65, 0.15, 0.0)
+			composant "Frein de bouche flèche double chambre" {
+				id "m82-frein-bouche"
+				noeud3D "m82_frein_bouche"
+				materiau "Acier forgé"
+				poids 680 g
+				fonction "Dissipation de près de 65 % de l'énergie de recul"
+				description "Déflecteur massif en V caractéristique du M82A1."
+				eclatement (0.4, 0.0, 0.0)
+			}
+			composant "Ressorts d'amortissement du canon" {
+				id "m82-ressorts-canon"
+				noeud3D "m82_ressorts_canon"
+				materiau "Acier à ressort"
+				poids 240 g
+				fonction "Freinage et rappel du canon mobile"
+				description "Paire de ressorts logés sous le manchon de boîtier."
+				eclatement (-0.2, -0.15, 0.0)
+			}
+		}
+		composant "Lunette longue portée 10x42" {
+			id "m82-lunette"
+			noeud3D "m82_lunette"
+			materiau "Aluminium aéronautique & verre"
+			poids 850 g
+			fonction "Visée et correction balistique lourde"
+			description "Optique renforcée résistant aux accélérations inverses."
+			eclatement (0.0, 0.55, 0.0)
+			composant "Tourelles d'élévation BDC" {
+				id "m82-tourelles"
+				noeud3D "m82_tourelles"
+				materiau "Aluminium anodisé"
+				poids 120 g
+				fonction "Réglage jusqu'à 1800 m"
+				description "Tambours gradués pour projectile de 660 grains."
+				eclatement (0.0, 0.2, 0.15)
+			}
+		}
+		composant "Chargeur acier 10 coups" {
+			id "m82-chargeur"
+			noeud3D "m82_chargeur"
+			materiau "Acier embouti"
+			poids 820 g
+			fonction "Alimentation .50 BMG"
+			description "Chargeur détachable double pile."
+			eclatement (0.0, -0.5, 0.0)
+		}
+	}
+	arme "svd-dragunov" "SVD Dragunov" {
+		categorie "Fusils de précision"
+		calibre "7.62x54mmR"
+		fabricant "Izhmash"
+		pays "Russie"
+		annee 1963
+		longueur 1225 mm
+		capacite 10
+		systeme "Semi-automatique, emprunt de gaz à piston à course courte"
+		portee 800 m
+		cadence 30
+		description "Fusil de tireur d'élite semi-automatique conçu autour d'un boîtier usiné et d'une lunette PSO-1 déportée."
+		modele3D "models/svd_dragunov.glb" format GLB echelle 1.0
+		composant "Boîtier usiné & crosse squelette" {
+			id "svd-boitier"
+			noeud3D "svd_boitier"
+			materiau "Acier usiné & bois lamellé"
+			poids 1650 g
+			fonction "Structure rigide et prise en main pouce-passant"
+			description "Boîtier fraisé avec rail latéral queue d'aronde pour montage optique."
+			eclatement (-0.15, 0.0, 0.0)
+			composant "Culasse & transporteur" {
+				id "svd-ensemble-mobile"
+				noeud3D "svd_ensemble_mobile"
+				materiau "Acier chromé"
+				poids 380 g
+				fonction "Verrouillage à 3 tenons"
+				description "Ensemble mobile allégé actionné par un piston indépendant."
+				eclatement (0.0, 0.3, 0.2)
+				composant "Percuteur flottant" {
+					id "svd-percuteur"
+					noeud3D "svd_percuteur"
+					materiau "Acier trempé"
+					poids 16 g
+					fonction "Mise à feu 7.62x54mmR"
+					description "Percuteur logé dans la tête de culasse à 3 tenons."
+					eclatement (-0.2, 0.12, 0.0)
+				}
+			}
+			composant "Bloc détente amovible" {
+				id "svd-bloc-detente"
+				noeud3D "svd_detente"
+				materiau "Acier usiné"
+				poids 140 g
+				fonction "Démontage rapide sans outil"
+				description "Platine complète extractible par rotation du levier de sûreté."
+				eclatement (0.0, -0.25, 0.0)
+			}
+		}
+		composant "Canon de précision 620 mm" {
+			id "svd-canon"
+			noeud3D "svd_canon"
+			materiau "Acier chromé"
+			poids 1280 g
+			fonction "Balistique tendue longue distance"
+			description "Canon long à 4 rayures au pas de 240 mm avec cache-flamme à 5 fentes."
+			eclatement (0.55, 0.12, 0.0)
+			composant "Piston court & tige-poussoir" {
+				id "svd-piston"
+				noeud3D "svd_piston"
+				materiau "Acier inoxydable"
+				poids 125 g
+				fonction "Impulsion courte limitant les vibrations du canon"
+				description "Contrairement à l'AKM, le piston se désolidarise après quelques millimètres."
+				eclatement (0.0, 0.25, 0.0)
+			}
+		}
+		composant "Lunette PSO-1 4x24" {
+			id "svd-lunette"
+			noeud3D "svd_lunette"
+			materiau "Alliage magnésium & verre"
+			poids 620 g
+			fonction "Optique stadimétrique à montage latéral"
+			description "Lunette militaire déportée à gauche permettant l'usage des hausses mécaniques."
+			eclatement (-0.05, 0.45, 0.22)
+			composant "Bloc réticule illuminé" {
+				id "svd-reticule"
+				noeud3D "svd_reticule"
+				materiau "Verre gravé & laiton"
+				poids 95 g
+				fonction "Évaluation de distance jusqu'à 1000 m"
+				description "Télémètre stadimétrique intégré dans le champ optique."
+				eclatement (0.0, 0.18, 0.15)
+			}
+		}
+		composant "Chargeur acier 10 coups" {
+			id "svd-chargeur"
+			noeud3D "svd_chargeur"
+			materiau "Acier embouti"
+			poids 210 g
+			fonction "Alimentation à bourrelet 7.62x54mmR"
+			description "Chargeur à double colonne quinconce."
+			eclatement (0.0, -0.45, 0.0)
+		}
+	}
+	arme "hk-mp5a3" "HK MP5A3" {
+		categorie "Pistolets-mitrailleurs"
+		calibre "9x19mm Parabellum"
+		fabricant "Heckler & Koch"
+		pays "Allemagne"
+		annee 1966
+		longueur 680 mm
+		capacite 30
+		systeme "Culasse fermée à retardement par galets (Roller-delayed blowback)"
+		portee 200 m
+		cadence 800
+		description "Pistolet-mitrailleur de référence utilisant un verrouillage par galets offrant une grande stabilité en tir automatique."
+		modele3D "models/hk_mp5a3.glb" format GLB echelle 1.0
+		composant "Boîtier tubulaire supérieur" {
+			id "mp5-boitier"
+			noeud3D "mp5_boitier"
+			materiau "Acier embouti soudé"
+			poids 920 g
+			fonction "Guidage du levier d'armement et de l'ensemble mobile"
+			description "Boîtier recevant la célèbre fente d'armement HK en L sur le tube supérieur."
+			eclatement (0.0, 0.18, 0.0)
+			composant "Culasse à retardement par galets" {
+				id "mp5-tete-galets"
+				noeud3D "mp5_tete_galets"
+				materiau "Acier cémenté"
+				poids 310 g
+				fonction "Retardement d'ouverture mécanique à culasse fermée"
+				description "Deux galets cylindriques verrouillant la tête dans l'extension de canon."
+				eclatement (-0.15, 0.3, 0.2)
+				composant "Paire de galets & pièce de verrouillage" {
+					id "mp5-galets"
+					noeud3D "mp5_galets"
+					materiau "Acier à roulement"
+					poids 38 g
+					fonction "Régulation de la vitesse d'ouverture selon la pression"
+					description "Coin angulaire repoussant les deux galets dans leurs logements."
+					eclatement (0.15, 0.12, 0.16)
+				}
+				composant "Percuteur" {
+					id "mp5-percuteur"
+					noeud3D "mp5_percuteur"
+					materiau "Acier trempé"
+					poids 14 g
+					fonction "Percussion centrale"
+					description "Tige axiale actionnée par le chien interne."
+					eclatement (-0.2, 0.12, 0.0)
+				}
+			}
+		}
+		composant "Bloc poignée & sélecteur Navy" {
+			id "mp5-poignee"
+			noeud3D "mp5_poignee"
+			materiau "Polymère renforcé"
+			poids 340 g
+			fonction "Groupe détente modulaire à 3 modes"
+			description "Boîtier polymère inférieur à pictogrammes (sûreté, coup par coup, rafale)."
+			eclatement (0.0, -0.25, 0.0)
+		}
+		composant "Canon 225 mm & garde-main tropical" {
+			id "mp5-canon"
+			noeud3D "mp5_canon"
+			materiau "Acier & polymère"
+			poids 580 g
+			fonction "Précision et fixation rapide Tri-Lug"
+			description "Canon à 3 tenons frontaux pour montage rapide de modérateur de son."
+			eclatement (0.5, 0.1, 0.0)
+		}
+		composant "Crosse rétractable à deux branches" {
+			id "mp5-crosse"
+			noeud3D "mp5_crosse"
+			materiau "Acier & polymère"
+			poids 480 g
+			fonction "Compacité maximale en transport"
+			description "Crosse coulissant le long des rainures latérales du boîtier."
+			eclatement (-0.52, 0.0, 0.0)
+		}
+		composant "Chargeur courbe 30 coups" {
+			id "mp5-chargeur"
+			noeud3D "mp5_chargeur"
+			materiau "Acier traité"
+			poids 170 g
+			fonction "Alimentation fluide de la munition 9mm"
+			description "Chargeur cintré éliminant les frottements d'alimentation."
+			eclatement (0.0, -0.5, 0.0)
+		}
+	}
+	arme "fn-p90" "FN P90" {
+		categorie "Pistolets-mitrailleurs"
+		calibre "5.7x28mm SS190"
+		fabricant "FN Herstal"
+		pays "Belgique"
+		annee 1990
+		longueur 505 mm
+		capacite 50
+		systeme "Bullpup, culasse non calée, éjection vers le bas"
+		portee 200 m
+		cadence 900
+		description "Arme de défense personnelle (PDW) à architecture bullpup intégralement ambidextre avec chargeur horizontal rotatif de 50 coups."
+		modele3D "models/fn_p90.glb" format GLB echelle 1.0
+		composant "Carcasse bullpup monobloc" {
+			id "p90-carcasse"
+			noeud3D "p90_carcasse"
+			materiau "Polymère composite haute ténacité"
+			poids 1180 g
+			fonction "Ergonomie ambidextre et logement arrière de la mécanique"
+			description "Coque profilée intégrant la poignée pistolet avant et le conduit d'éjection vertical."
+			eclatement (0.0, -0.25, 0.0)
+			composant "Culasse arrière & ressorts doubles" {
+				id "p90-culasse"
+				noeud3D "p90_culasse"
+				materiau "Acier usiné"
+				poids 490 g
+				fonction "Cyclage à 900 coups/min derrière la poignée"
+				description "Bloc culasse guidé par deux tiges-guides parallèles."
+				eclatement (-0.35, 0.2, 0.15)
+				composant "Percuteur & extracteur" {
+					id "p90-percuteur"
+					noeud3D "p90_percuteur"
+					materiau "Acier trempé"
+					poids 22 g
+					fonction "Mise à feu et éjection vers le bas"
+					description "Mécanisme orientant les douilles vides dans le puits inférieur."
+					eclatement (-0.2, 0.15, 0.0)
+				}
+			}
+		}
+		composant "Chargeur horizontal 50 coups" {
+			id "p90-chargeur"
+			noeud3D "p90_chargeur"
+			materiau "Polycarbonate translucide"
+			poids 185 g
+			fonction "Stockage parallèle au canon avec rampe hélicoïdale"
+			description "Chargeur supérieur retournant chaque cartouche de 90° avant l'introduction en chambre."
+			eclatement (0.05, 0.45, 0.0)
+			composant "Rampe hélicoïdale d'orientation" {
+				id "p90-rampe-rotative"
+				noeud3D "p90_rampe_rotative"
+				materiau "Polymère autolubrifiant"
+				poids 35 g
+				fonction "Rotation de 90° des cartouches 5.7x28mm"
+				description "Gorge spirale guidant la munition de l'horizontale vers l'axe du canon."
+				eclatement (0.25, 0.12, 0.0)
+			}
+		}
+		composant "Bloc canon & viseur réflexe" {
+			id "p90-canon-visee"
+			noeud3D "p90_canon_visee"
+			materiau "Acier & aluminium"
+			poids 640 g
+			fonction "Ensemble canon 263 mm et rail optique surélevé"
+			description "Canon logé sur toute la longueur du boîtier avec levier d'armement bilatéral."
+			eclatement (0.45, 0.18, 0.0)
+		}
+	}
+	arme "remington-870" "Remington 870" {
+		categorie "Fusils à pompe"
+		calibre "Calibre 12 (12/76)"
+		fabricant "Remington Arms"
+		pays "États-Unis"
+		annee 1950
+		longueur 1060 mm
+		capacite 7
+		systeme "Répétition manuelle à pompe avec double tringle d'armement"
+		portee 50 m
+		cadence 25
+		description "Fusil à pompe classique à boîtier en acier massif usiné et double barre d'action empêchant tout coincement de la pompe."
+		modele3D "models/remington_870.glb" format GLB echelle 1.0
+		composant "Boîtier acier massif" {
+			id "r870-boitier"
+			noeud3D "r870_boitier"
+			materiau "Acier forgé et fraisé"
+			poids 980 g
+			fonction "Verrouillage et chargement par le bas"
+			description "Boîtier monobloc résistant aux plus fortes charges Magnum."
+			eclatement (0.0, 0.1, 0.0)
+			composant "Bloc culasse & verrou basculant" {
+				id "r870-culasse"
+				noeud3D "r870_culasse"
+				materiau "Acier chromé"
+				poids 310 g
+				fonction "Verrouillage dans l'extension de canon"
+				description "Culasse guidée par la glissière des deux tringles."
+				eclatement (0.0, 0.28, 0.2)
+				composant "Percuteur & ressort" {
+					id "r870-percuteur"
+					noeud3D "r870_percuteur"
+					materiau "Acier trempé"
+					poids 18 g
+					fonction "Percussion centrale calibre 12"
+					description "Percuteur guidé avec ressort de rappel."
+					eclatement (-0.2, 0.1, 0.0)
+				}
+			}
+		}
+		composant "Pompe coulissante & double tringle" {
+			id "r870-pompe"
+			noeud3D "r870_pompe"
+			materiau "Polymère / Bois & acier"
+			poids 390 g
+			fonction "Réarmement manuel positif à double barre"
+			description "Fût mobile relié au transporteur par deux tringles parallèles."
+			eclatement (0.35, -0.25, 0.0)
+		}
+		composant "Canon 508 mm & tube magasin" {
+			id "r870-canon-mag"
+			noeud3D "r870_canon_mag"
+			materiau "Acier bronzé"
+			poids 1180 g
+			fonction "Tir des cartouches et stockage tubulaire inférieur"
+			description "Canon cylindrique surmontant le tube magasin sous-canon à ressort."
+			eclatement (0.55, 0.15, 0.0)
+			composant "Ressort de tube magasin" {
+				id "r870-ressort-mag"
+				noeud3D "r870_ressort_mag"
+				materiau "Acier à ressort"
+				poids 65 g
+				fonction "Poussée des 7 cartouches vers l'auget élévateur"
+				description "Long ressort hélicoïdal logé dans le tube inférieur."
+				eclatement (0.25, -0.18, 0.0)
+			}
+		}
+		composant "Crosse fixe ergonomique" {
+			id "r870-crosse"
+			noeud3D "r870_crosse"
+			materiau "Noyer / Polymère"
+			poids 540 g
+			fonction "Absorption du recul calibre 12"
+			description "Crosse dotée d'une plaque de couche amortissante."
+			eclatement (-0.55, -0.1, 0.0)
+		}
+	}
+	arme "benelli-m4" "Benelli M4 Super 90" {
+		categorie "Fusils à pompe"
+		calibre "Calibre 12 (12/76)"
+		fabricant "Benelli Armi S.p.A."
+		pays "Italie"
+		annee 1999
+		longueur 1010 mm
+		capacite 7
+		systeme "Semi-automatique à double piston auto-régulé (ARGO)"
+		portee 50 m
+		cadence 180
+		description "Fusil tactique semi-automatique employant le système ARGO à deux pistons courts directement devant la chambre."
+		modele3D "models/benelli_m4.glb" format GLB echelle 1.0
+		composant "Boîtier alliage & rail Picatinny" {
+			id "bm4-boitier"
+			noeud3D "bm4_boitier"
+			materiau "Aluminium Ergal anodisé"
+			poids 850 g
+			fonction "Châssis léger recevant le groupe ARGO"
+			description "Boîtier équipé d'un rail supérieur et d'œilleton Ghost Ring."
+			eclatement (0.0, 0.15, 0.0)
+			composant "Culasse rotative à 2 tenons" {
+				id "bm4-culasse"
+				noeud3D "bm4_culasse"
+				materiau "Acier traité"
+				poids 360 g
+				fonction "Verrouillage mécanique sûr quel que soit le chargement"
+				description "Ensemble mobile recevant l'impulsion des deux pistons ARGO."
+				eclatement (-0.15, 0.28, 0.2)
+				composant "Tête de verrouillage & percuteur" {
+					id "bm4-tete-rotative"
+					noeud3D "bm4_tete_rotative"
+					materiau "Acier trempé"
+					poids 115 g
+					fonction "Obturation et percussion"
+					description "Tête rotative pilotée par came hélicoïdale."
+					eclatement (0.2, 0.12, 0.15)
+				}
+			}
+		}
+		composant "Canon 470 mm & double piston ARGO" {
+			id "bm4-canon-argo"
+			noeud3D "bm4_canon_argo"
+			materiau "Acier chromé"
+			poids 1220 g
+			fonction "Auto-régulation des gaz sans réglage manuel"
+			description "Deux pistons inoxydables courts situés sous le canon près de la chambre."
+			eclatement (0.55, 0.15, 0.0)
+			composant "Double piston inox ARGO" {
+				id "bm4-pistons"
+				noeud3D "bm4_pistons"
+				materiau "Acier inoxydable"
+				poids 140 g
+				fonction "Auto-nettoyage et fiabilité tout type de cartouche"
+				description "Soupapes parallèles évacuant automatiquement l'excès de pression."
+				eclatement (0.0, -0.2, 0.15)
+			}
+		}
+		composant "Tube magasin & garde-main" {
+			id "bm4-mag"
+			noeud3D "bm4_mag"
+			materiau "Acier & polymère"
+			poids 450 g
+			fonction "Alimentation tubulaire 7 cartouches"
+			description "Tube inférieur surmonté de deux coques de prise en main."
+			eclatement (0.35, -0.22, 0.0)
+		}
+		composant "Crosse télescopique tactique" {
+			id "bm4-crosse"
+			noeud3D "bm4_crosse"
+			materiau "Polymère renforcé"
+			poids 610 g
+			fonction "Poignée pistolet et appui-épaule ajustable"
+			description "Crosse réglable à 3 positions autour du tube tampon."
+			eclatement (-0.55, -0.05, 0.0)
+		}
+	}
+	arme "fn-minimi" "FN Minimi (M249)" {
+		categorie "Mitrailleuses légères"
+		calibre "5.56x45mm OTAN"
+		fabricant "FN Herstal"
+		pays "Belgique"
+		annee 1974
+		longueur 1040 mm
+		capacite 200
+		systeme "Emprunt de gaz à piston long, tir culasse ouverte, double alimentation bande/chargeur"
+		portee 800 m
+		cadence 800
+		description "Mitrailleuse légère de section offrant un changement rapide du canon et une double alimentation par bande désintégrable ou chargeur STANAG."
+		modele3D "models/fn_minimi.glb" format GLB echelle 1.0
+		composant "Boîtier acier & capot d'alimentation" {
+			id "minimi-boitier"
+			noeud3D "minimi_boitier"
+			materiau "Acier soudé haute résistance"
+			poids 2650 g
+			fonction "Entraînement de la bande et guidage du tir culasse ouverte"
+			description "Carcasse robuste avec capot supérieur articulé à griffes d'entraînement."
+			eclatement (0.0, 0.1, 0.0)
+			composant "Capot d'alimentation à cliquets" {
+				id "minimi-capot"
+				noeud3D "minimi_capot"
+				materiau "Acier embouti"
+				poids 540 g
+				fonction "Avancement pas à pas de la bande M27"
+				description "Système de leviers actionné par un tenon de l'ensemble mobile."
+				eclatement (0.0, 0.42, 0.0)
+				composant "Panneau à cliquets d'entraînement" {
+					id "minimi-cliquets"
+					noeud3D "minimi_cliquets"
+					materiau "Acier traité"
+					poids 130 g
+					fonction "Indexation de la cartouche suivante"
+					description "Double griffe à ressort empêchant le recul de la bande."
+					eclatement (0.0, 0.2, 0.18)
+				}
+			}
+			composant "Ensemble mobile & piston long" {
+				id "minimi-ensemble-mobile"
+				noeud3D "minimi_ensemble_mobile"
+				materiau "Acier allié"
+				poids 720 g
+				fonction "Cyclage continu à culasse ouverte"
+				description "Porte-culasse lourd avec culasse rotative à 2 tenons."
+				eclatement (-0.25, 0.15, 0.25)
+			}
+		}
+		composant "Canon à changement rapide & bipied" {
+			id "minimi-canon"
+			noeud3D "minimi_canon"
+			materiau "Acier chromé Stellite"
+			poids 1650 g
+			fonction "Remplacement en quelques secondes face à la surchauffe"
+			description "Canon muni d'une poignée de transport et d'un régulateur de gaz."
+			eclatement (0.6, 0.15, 0.0)
+			composant "Bipied repliable télescopique" {
+				id "minimi-bipied"
+				noeud3D "minimi_bipied"
+				materiau "Acier embouti"
+				poids 520 g
+				fonction "Appui de tir continu en rafale"
+				description "Bipied fixé au tube de gaz avec pivotement latéral."
+				eclatement (0.35, -0.35, 0.0)
+			}
+		}
+		composant "Crosse tubulaire & tampon hydraulique" {
+			id "minimi-crosse"
+			noeud3D "minimi_crosse"
+			materiau "Polymère & acier"
+			poids 780 g
+			fonction "Régularisation de la cadence et amortissement"
+			description "Crosse intégrant un amortisseur hydraulique de fin de course."
+			eclatement (-0.58, -0.05, 0.0)
+		}
+		composant "Boîte souple / rigide 200 coups" {
+			id "minimi-boite"
+			noeud3D "minimi_boite"
+			materiau "Polymère haute densité"
+			poids 560 g
+			fonction "Stockage protégé de la bande de munitions"
+			description "Caissette clipsable sous le boîtier guidant la bande maillée."
+			eclatement (0.0, -0.52, 0.0)
+		}
+	}
+	arme "pkm" "PKM" {
+		categorie "Mitrailleuses légères"
+		calibre "7.62x54mmR"
+		fabricant "Usine Degtiarev (ZID)"
+		pays "Russie"
+		annee 1969
+		longueur 1192 mm
+		capacite 100
+		systeme "Emprunt de gaz à piston long, tir culasse ouverte, extraction à deux temps"
+		portee 1000 m
+		cadence 650
+		description "Mitrailleuse polyvalente légère réputée pour sa masse contenue et son mécanisme d'extraction à deux temps adapté aux douilles à bourrelet."
+		modele3D "models/pkm.glb" format GLB echelle 1.0
+		composant "Boîtier & mécanisme à deux temps" {
+			id "pkm-boitier"
+			noeud3D "pkm_boitier"
+			materiau "Acier embouti riveté"
+			poids 2850 g
+			fonction "Extraction arrière hors bande puis chambrage avant"
+			description "Architecture spécifique arrachant la cartouche à bourrelet vers l'arrière avant de la descendre face à la chambre."
+			eclatement (0.0, 0.1, 0.0)
+			composant "Capot d'alimentation & plateau" {
+				id "pkm-capot"
+				noeud3D "pkm_capot"
+				materiau "Acier traité"
+				poids 620 g
+				fonction "Guidage de la bande métallique continue"
+				description "Plateau d'alimentation avec levier d'extraction."
+				eclatement (0.0, 0.4, 0.0)
+			}
+			composant "Ensemble mobile & griffe d'extraction" {
+				id "pkm-ensemble-mobile"
+				noeud3D "pkm_ensemble_mobile"
+				materiau "Acier forgé"
+				poids 790 g
+				fonction "Double action d'extraction et de verrouillage rotatif"
+				description "Transporteur solidaire du piston inférieur."
+				eclatement (-0.2, 0.15, 0.25)
+				composant "Tête de culasse rotative" {
+					id "pkm-culasse"
+					noeud3D "pkm_culasse"
+					materiau "Acier cémenté"
+					poids 210 g
+					fonction "Verrouillage symétrique 7.62x54mmR"
+					description "Culasse robuste avec percuteur intégré."
+					eclatement (0.2, 0.1, 0.15)
+				}
+			}
+		}
+		composant "Canon lourd interchangeable 605 mm" {
+			id "pkm-canon"
+			noeud3D "pkm_canon"
+			materiau "Acier chromé"
+			poids 2400 g
+			fonction "Tenue thermique en tir soutenu"
+			description "Canon à paroi épaisse doté d'une poignée de démontage rapide et cache-flamme conique."
+			eclatement (0.62, 0.14, 0.0)
+			composant "Bipied léger intégré" {
+				id "pkm-bipied"
+				noeud3D "pkm_bipied"
+				materiau "Acier embouti"
+				poids 560 g
+				fonction "Stabilisation au sol"
+				description "Bipied fixé directement sur le tube d'emprunt de gaz."
+				eclatement (0.35, -0.35, 0.0)
+			}
+		}
+		composant "Crosse évidée en bois lamellé" {
+			id "pkm-crosse"
+			noeud3D "pkm_crosse"
+			materiau "Bois lamellé-collé"
+			poids 680 g
+			fonction "Épaulement et appui de tir couché"
+			description "Crosse allégée avec appui-épaule articulé."
+			eclatement (-0.58, -0.05, 0.0)
+		}
+		composant "Boîte à bande 100 coups" {
+			id "pkm-boite"
+			noeud3D "pkm_boite"
+			materiau "Aluminium embouti"
+			poids 490 g
+			fonction "Ravitaillement sous le boîtier"
+			description "Caissette latérale/inférieure verrouillée par crochet à ressort."
+			eclatement (0.0, -0.5, 0.0)
+		}
+	}
+}

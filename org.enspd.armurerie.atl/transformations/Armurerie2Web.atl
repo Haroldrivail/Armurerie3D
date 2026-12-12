@@ -10,7 +10,11 @@ helper context String def : slugify() : String =
 		.regexReplaceAll('[éèêë]', 'e')
 		.regexReplaceAll('[àâ]', 'a')
 		.regexReplaceAll('ç', 'c')
-		.regexReplaceAll('[^a-z0-9]+', '-');
+		.regexReplaceAll('[îï]', 'i')
+		.regexReplaceAll('[ôö]', 'o')
+		.regexReplaceAll('[ùûü]', 'u')
+		.regexReplaceAll('[^a-z0-9]+', '-')
+		.regexReplaceAll('^-|-$', '');
 
 -- Helper 2 : calcule récursivement le poids d'un composant et de ses sous-composants
 helper context Armurerie!Composant def : poidsRecursif() : Integer =
@@ -70,11 +74,19 @@ rule Arme2PageDetail {
 		p : ArmurerieWeb!PageDetailArme (
 			identifiant <- a.id,
 			titre <- a.nom,
-			sousTitre <- a.calibre + (if a.fabricant.oclIsUndefined() or a.fabricant = '' then '' else ' — ' + a.fabricant endif),
+			sousTitre <- a.calibre + (if a.fabricant.oclIsUndefined() or a.fabricant = '' then '' else ' - ' + a.fabricant endif),
+			calibre <- a.calibre,
+			fabricant <- if a.fabricant.oclIsUndefined() then '' else a.fabricant endif,
 			nomCategorie <- a.categorie.nom,
 			slugCategorie <- a.categorie.nom.slugify(),
 			paysOrigine <- if a.paysOrigine.oclIsUndefined() then '' else a.paysOrigine endif,
 			resume <- if a.description.oclIsUndefined() then '' else a.description endif,
+			anneeIntroduction <- if a.anneeIntroduction.oclIsUndefined() then 0 else a.anneeIntroduction endif,
+			longueurMm <- if a.longueurMm.oclIsUndefined() then 0 else a.longueurMm endif,
+			capaciteChargeur <- if a.capaciteChargeur.oclIsUndefined() then 0 else a.capaciteChargeur endif,
+			systemeFonctionnement <- if a.systemeFonctionnement.oclIsUndefined() then '' else a.systemeFonctionnement endif,
+			porteeEfficaceM <- if a.porteeEfficaceM.oclIsUndefined() then 0 else a.porteeEfficaceM endif,
+			cadenceTirCpm <- if a.cadenceTirCpm.oclIsUndefined() then 0 else a.cadenceTirCpm endif,
 			poidsTotalGrammes <- a.poidsTotal(),
 			nbComposants <- a.nbTotalComposants(),
 			scene3D <- thisModule.Modele3D2SceneWebGL(a.modele3D),
@@ -103,13 +115,20 @@ rule Composant2ComposantVue {
 		comp : Armurerie!Composant
 	to
 		cv : ArmurerieWeb!ComposantVue (
+			identifiant <- if comp.id.oclIsUndefined() or comp.id = '' then comp.nom.slugify() else comp.id endif,
 			nom <- comp.nom,
+			nomNoeud3D <- if comp.nomNoeud3D.oclIsUndefined() or comp.nomNoeud3D = '' then 'node_' + comp.nom.slugify() else comp.nomNoeud3D endif,
 			materiau <- if comp.materiau.oclIsUndefined() or comp.materiau = '' then '' else comp.materiau endif,
 			poidsGrammes <- comp.poidsGrammes,
+			poidsCumuleGrammes <- comp.poidsRecursif(),
+			fonctionTechnique <- if comp.fonctionTechnique.oclIsUndefined() then '' else comp.fonctionTechnique endif,
 			description <- if comp.description.oclIsUndefined() then '' else comp.description endif,
 			niveauProfondeur <- comp.profondeur(),
 			aSousComposants <- comp.sousComposants->notEmpty(),
 			urlModeleSpecifique <- if comp.modele3D.oclIsUndefined() then '' else comp.modele3D.cheminFichier endif,
+			eclatementX <- if comp.eclatementX.oclIsUndefined() then 0.0 else comp.eclatementX endif,
+			eclatementY <- if comp.eclatementY.oclIsUndefined() then 0.0 else comp.eclatementY endif,
+			eclatementZ <- if comp.eclatementZ.oclIsUndefined() then 0.0 else comp.eclatementZ endif,
 			sousPieces <- comp.sousComposants
 		)
 }

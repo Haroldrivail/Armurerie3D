@@ -6,6 +6,9 @@ context Catalogue
   inv nomCatalogueNonVide:
     self.nom <> null and self.nom.size() > 0
 
+  inv identifiantArmeUnique:
+    self.armes->isUnique(a | a.id)
+
 context Categorie
   inv nomCategorieNonVide:
     self.nom <> null and self.nom.size() > 0
@@ -28,11 +31,21 @@ context Composant
   inv poidsPositifSiRenseigne:
     self.poidsGrammes = null or self.poidsGrammes >= 0
 
+  inv pasDeCycleComposant:
+    not self->closure(sousComposants)->includes(self)
+
 context Modele3D
   inv cheminModeleNonVide:
     self.cheminFichier <> null and self.cheminFichier.size() > 0
 
   inv echellePositive:
     self.echelle > 0.0
+
+context Utilisateur
+  inv emailNonVide:
+    self.email <> null and self.email.size() > 0
+
+  inv roleValide:
+    Set{'USER', 'ADMIN'}->includes(self.role)
 
 endpackage

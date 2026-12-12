@@ -15,3 +15,8 @@ Armurerie_project/
 # Logs and OS files
 *.log
 .DS_Store
+
+# Environment secrets
+.env
+.env.*
+!.env.example
