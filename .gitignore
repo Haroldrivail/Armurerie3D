@@ -15,6 +15,7 @@ Armurerie_project/
 # Logs and OS files
 *.log
 .DS_Store
+*.blend1
 
 # Environment secrets
 .env
